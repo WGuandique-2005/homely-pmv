@@ -1,0 +1,94 @@
+/* ============================================================
+   HOMELY · landing.css — Estilos EXCLUSIVOS del index (landing)
+   No afecta a las demás páginas de la app.
+   ============================================================ */
+
+/* ---------- Header tipo píldora flotante (solo landing) ---------- */
+body.page-landing #public-header,
+body.page-public-header #public-header {
+  border-bottom: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  padding: 10px 0 14px;
+}
+body.page-landing #public-header > div,
+body.page-public-header #public-header > div {
+  border: 1px solid var(--c-outline-var);
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--c-bg) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Anclas: no quedar ocultas bajo el header píldora ---------- */
+body.page-landing main section[id] { scroll-margin-top: 96px; }
+
+/* ---------- Eyebrow de sección ---------- */
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--c-brand);
+  margin-bottom: 10px;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .65s ease, transform .65s ease;
+  transition-delay: var(--rd, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Tarjetas flotantes del hero ---------- */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.animate-float { animation: floaty 5.5s ease-in-out infinite; }
+.animate-float-slow { animation: floaty 7.5s ease-in-out 1.4s infinite; }
+
+/* ---------- Mapa en vivo dentro del teléfono ---------- */
+.route-flow {
+  stroke-dasharray: 3 12;
+  animation: route-flow 1s linear infinite;
+}
+@keyframes route-flow { to { stroke-dashoffset: -15; } }
+
+/* ---------- Tabs de la demo del producto ---------- */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: tab-in .3s ease both; }
+@keyframes tab-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- Acordeón FAQ ---------- */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .32s ease;
+}
+.acc-panel > div { overflow: hidden; }
+.acc-item.open .acc-panel { grid-template-rows: 1fr; }
+.acc-icon { transition: transform .3s ease; color: var(--c-brand); }
+.acc-item.open .acc-icon { transform: rotate(180deg); }
+.acc-trigger { cursor: pointer; background: transparent; border: none; width: 100%; }
+
+/* ---------- CTA fija en móvil ---------- */
+#sticky-cta { animation: fade-up .5s ease both; animation-delay: .8s; }
+@media (max-width: 1023.98px) {
+  body.page-landing #public-footer { padding-bottom: 86px; }
+}
+
+/* ---------- Scrollbar oculto (paneles del teléfono) ---------- */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---------- Accesibilidad: movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none; }
+  .animate-float, .animate-float-slow, .route-flow, #sticky-cta { animation: none; }
+}

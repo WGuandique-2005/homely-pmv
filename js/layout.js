@@ -154,6 +154,24 @@ export function renderPublicHeader({ cta = true } = {}) {
     </div>`;
 }
 
+/** Ajusta las acciones públicas cuando ya existe una sesión válida. */
+export function personalizePublicHeader(session) {
+  if (!session?.profile) return;
+
+  const header = document.getElementById('public-header');
+  const login = header?.querySelector('a[href*="iniciar-sesion"]');
+  const signup = header?.querySelector('a[href*="registro"]');
+  if (signup) signup.remove();
+  if (!login) return;
+
+  const root = relRoot();
+  login.textContent = 'Ir a mi inicio';
+  login.className = 'btn btn-primary btn-sm';
+  login.href = session.profile.role === 'cliente'
+    ? `${root}cliente/inicio.html`
+    : `${root}tecnico/inicio.html`;
+}
+
 /** Footer público. */
 export function renderPublicFooter() {
   const root = relRoot();

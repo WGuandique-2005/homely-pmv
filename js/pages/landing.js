@@ -1,7 +1,7 @@
 /* Landing Homely — carga categorías reales desde Supabase */
 import { guardConfig } from '../supabase-client.js';
 import { initTheme, bindThemeToggles } from '../theme.js';
-import { renderPublicHeader, renderPublicFooter } from '../layout.js';
+import { renderPublicHeader, renderPublicFooter, personalizePublicHeader } from '../layout.js';
 import { optionalSession } from '../auth.js';
 import { listCategories } from '../api.js';
 import { money, icon, esc, friendlyError } from '../ui.js';
@@ -15,27 +15,9 @@ async function boot() {
   renderPublicHeader();
   renderPublicFooter();
   const session = await optionalSession();
-  personalizeHeader(session);
+  personalizePublicHeader(session);
   await loadCategories();
   bindSearch(session);
-}
-
-/** Si hay sesión, cambia CTAs del header por "Ir a mi inicio". */
-function personalizeHeader(session) {
-  if (!session?.profile) return;
-  const header = document.getElementById('public-header');
-  const login = header.querySelector('a[href*="iniciar-sesion"]');
-  const signup = header.querySelector('a[href*="registro"]');
-  if (signup) signup.remove();
-  if (login) {
-    login.textContent = 'Ir a mi inicio';
-    login.className = 'btn btn-primary btn-sm';
-    login.href = session.profile.role === 'tecnico'
-      ? 'tecnico/inicio.html'
-      : session.profile.role === 'admin'
-        ? 'tecnico/inicio.html'
-        : 'cliente/inicio.html';
-  }
 }
 
 async function loadCategories() {

@@ -13,8 +13,8 @@
       por diseño: la seguridad real la impone el RLS de tu BD.
    ============================================================ */
 
-export const SUPABASE_URL = 'https://gkbsjphvklkhscssnrnf.supabase.co';
-export const SUPABASE_ANON_KEY = 'sb_publishable_1R_OfePPLPyMokZa6xJUeA_ycWrlPii';
+export const SUPABASE_URL = 'https://eskbqsgebqydgsgkljkw.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_LQxdraoVs_BKpTy1770hJw_jcRfATgy';
 
 export const APP = {
   name: 'Homely',

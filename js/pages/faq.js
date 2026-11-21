@@ -1,12 +1,14 @@
 /* FAQ — contenido estático, búsqueda y filtros en cliente */
 import { initTheme, bindThemeToggles } from '../theme.js';
-import { renderPublicHeader, renderPublicFooter } from '../layout.js';
+import { renderPublicHeader, renderPublicFooter, personalizePublicHeader } from '../layout.js';
+import { optionalSession } from '../auth.js';
 import { esc } from '../ui.js';
 
 initTheme();
 bindThemeToggles();
-renderPublicHeader({ cta: false });
+renderPublicHeader();
 renderPublicFooter();
+optionalSession().then(personalizePublicHeader);
 
 const FAQS = [
   { t: 'Cliente', q: '¿Cómo solicito un servicio?', a: 'Crea tu cuenta, elige la categoría que necesitas, describe el problema con fotos opcionales, confirma tu ubicación y publica. Los técnicos verificados de esa categoría reciben tu solicitud al instante.' },

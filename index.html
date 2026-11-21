@@ -33,97 +33,389 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
-<body class="min-h-dvh flex flex-col bg-bg text-ink font-sans">
+<body class="page-landing min-h-dvh flex flex-col bg-bg text-ink font-sans">
   <div id="boot-overlay"><div class="loader"></div></div>
 
-  <header id="public-header" class="sticky top-0 z-40 border-b backdrop-blur-md" style="border-color:var(--c-outline-var); background:color-mix(in srgb, var(--c-bg) 85%, transparent);"></header>
+  <header id="public-header" class="sticky top-0 z-40"></header>
 
   <main class="flex-1">
-    <!-- ============ HERO ============ -->
+    <!-- ============ HERO · teléfono con mapa en vivo ============ -->
     <section class="relative overflow-hidden">
       <div class="hero-blob w-[420px] h-[420px] -top-24 -right-24" style="background:var(--c-action-soft);"></div>
       <div class="hero-blob w-[300px] h-[300px] bottom-0 -left-32" style="background:var(--c-sage-soft);"></div>
-      <div class="max-w-content mx-auto px-5 pt-12 pb-14 lg:pt-20 lg:pb-20 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center relative">
-        <div class="fade-up">
-          <span class="badge badge-brand mb-5"><span class="material-symbols-rounded ms-fill" style="font-size:15px">location_on</span> Hecho para El Salvador</span>
-          <h1 class="font-extrabold tracking-tight leading-[1.08] text-[34px] sm:text-[44px] lg:text-[52px] mb-5">
-            Tu casa,<br>
-            <span style="color:var(--c-brand)">en buenas manos.</span>
-          </h1>
-          <p class="text-base sm:text-lg leading-7 mb-8 max-w-lg" style="color:var(--c-on-surface-var)">
-            Encuentra técnicos verificados cerca de ti: plomería, electricidad, limpieza y más.
-            Cotización transparente, chat seguro y seguimiento de tu servicio en tiempo real.
-          </p>
-          <form id="hero-search" class="card card-shadow p-2 flex flex-col sm:flex-row gap-2 mb-7 max-w-lg" role="search">
-            <label class="sr-only" for="hero-category">¿Qué necesitas?</label>
-            <div class="flex items-center gap-2 flex-1 px-3">
-              <span class="material-symbols-rounded" style="color:var(--c-brand)" aria-hidden="true">search</span>
-              <select id="hero-category" class="input !border-0 !shadow-none !bg-transparent !min-h-11 font-semibold" aria-label="Selecciona un oficio"></select>
-            </div>
-            <button type="submit" class="btn btn-primary">Buscar técnico</button>
-          </form>
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold" style="color:var(--c-on-surface-var)">
-            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded ms-fill ms-sm" style="color:var(--c-sage)">verified</span> Técnicos verificados</span>
-            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded ms-fill ms-sm" style="color:var(--c-sage)">payments</span> Pago contra entrega o tarjeta</span>
-            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded ms-fill ms-sm" style="color:var(--c-sage)">support_agent</span> Soporte en español</span>
-          </div>
-        </div>
-        <div class="relative fade-up" style="animation-delay:.1s">
-          <div class="rounded-3xl overflow-hidden card-shadow border" style="border-color:var(--c-outline-var)">
-            <img src="assets/hero.png" alt="Ilustración de un técnico de Homely reparando el fregadero de una casa" class="w-full h-auto img-cover">
-          </div>
-          <div class="card card-shadow absolute -bottom-5 -left-3 sm:left-6 px-4 py-3 flex items-center gap-3">
-            <span class="material-symbols-rounded ms-fill ms-lg" style="color:var(--c-sage)">verified</span>
-            <div>
-              <p class="text-sm font-extrabold leading-4">Carlos Mendoza</p>
-              <p class="text-xs" style="color:var(--c-on-surface-var)">Plomería · 4.9 ★ (120)</p>
+      <div class="max-w-content mx-auto px-5 pt-8 pb-14 lg:pt-14 lg:pb-20 relative">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-10">
+          <!-- Copy + buscador funcional (categorías desde Supabase) -->
+          <div class="fade-up">
+            <span class="badge badge-brand mb-5 !gap-2 !px-4 !py-1.5">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute h-full w-full animate-ping rounded-full opacity-70" style="background:var(--c-action)"></span>
+                <span class="relative h-2 w-2 rounded-full" style="background:var(--c-action)"></span>
+              </span>
+              Hecho para El Salvador
+            </span>
+            <h1 class="font-extrabold tracking-tight leading-[1.08] text-[34px] sm:text-[44px] lg:text-[52px] mb-5">
+              Tu casa,<br>
+              <span style="color:var(--c-brand)">en buenas manos.</span>
+            </h1>
+            <p class="text-base sm:text-lg leading-7 mb-8 max-w-lg" style="color:var(--c-on-surface-var)">
+              Encuentra técnicos verificados cerca de ti: plomería, electricidad, limpieza y más.
+              Cotización transparente, chat seguro y seguimiento de tu servicio en tiempo real.
+            </p>
+            <form id="hero-search" class="card card-shadow p-2 flex flex-col sm:flex-row gap-2 mb-7 max-w-lg" role="search">
+              <label class="sr-only" for="hero-category">¿Qué necesitas?</label>
+              <div class="flex items-center gap-2 flex-1 px-3">
+                <span class="material-symbols-rounded" style="color:var(--c-brand)" aria-hidden="true">search</span>
+                <select id="hero-category" class="input !border-0 !shadow-none !bg-transparent !min-h-11 font-semibold" aria-label="Selecciona un oficio"></select>
+              </div>
+              <button type="submit" class="btn btn-primary">Buscar técnico</button>
+            </form>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold" style="color:var(--c-on-surface-var)">
+              <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded ms-fill ms-sm" style="color:var(--c-sage)">verified</span> Técnicos verificados</span>
+              <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded ms-fill ms-sm" style="color:var(--c-sage)">payments</span> Pago contra entrega o tarjeta</span>
+              <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded ms-fill ms-sm" style="color:var(--c-sage)">support_agent</span> Soporte en español</span>
             </div>
           </div>
+
+          <!-- Mockup del teléfono: seguimiento en vivo -->
+          <div class="relative fade-up" style="animation-delay:.12s">
+            <div class="relative mx-auto w-[280px] sm:w-[305px]">
+              <div class="absolute -inset-10 -z-10 rounded-full blur-3xl opacity-60" style="background:var(--c-action-soft)"></div>
+              <div class="rounded-[2.6rem] bg-[#1A130C] p-[10px] shadow-[0_40px_80px_-30px_rgba(35,26,17,.45)]">
+                <div class="relative aspect-[9/19] overflow-hidden rounded-[2.1rem] bg-[#FFF8F4]">
+                  <!-- notch + barra de estado -->
+                  <div class="absolute left-1/2 top-2.5 z-20 h-[17px] w-[86px] -translate-x-1/2 rounded-full bg-[#1A130C]"></div>
+                  <div class="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 pt-3 text-[10px] font-bold text-[#231A11]/70">
+                    <span>3:12 PM</span>
+                    <span class="flex items-center gap-1" aria-hidden="true">
+                      <span class="inline-block h-1.5 w-3 rounded-sm bg-[#231A11]/50"></span>
+                      <span class="inline-block h-2 w-2 rounded-full bg-[#231A11]/50"></span>
+                      <span class="inline-block h-2.5 w-5 rounded-[3px] border border-[#231A11]/50 p-[1.5px]"><span class="block h-full w-3/4 rounded-[1px] bg-[#231A11]/50"></span></span>
+                    </span>
+                  </div>
+                  <!-- barra de la app -->
+                  <div class="absolute inset-x-0 top-8 z-10 flex items-center justify-between px-5 pb-2">
+                    <img src="assets/logo.png" alt="Homely" class="h-5 w-auto">
+                    <span class="rounded-full bg-[#E07A3E]/12 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wider text-[#C9662C]">En camino</span>
+                  </div>
+
+                  <!-- Mapa en vivo -->
+                  <div class="absolute inset-x-4 top-[76px] h-44 overflow-hidden rounded-2xl" role="img" aria-label="Mapa de demostración con la ruta del técnico hacia tu domicilio">
+                    <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
+                      <rect width="300" height="200" fill="#E9EFE4"/>
+                      <g fill="#DCE5D4">
+                        <rect x="14" y="14" width="70" height="50" rx="6"/><rect x="104" y="14" width="78" height="32" rx="6"/>
+                        <rect x="206" y="26" width="80" height="58" rx="6"/><rect x="14" y="86" width="50" height="56" rx="6"/>
+                        <rect x="84" y="62" width="44" height="46" rx="6"/><rect x="206" y="102" width="80" height="48" rx="6"/>
+                        <rect x="14" y="156" width="118" height="32" rx="6"/><rect x="152" y="118" width="38" height="70" rx="6"/>
+                      </g>
+                      <g stroke="#F8FAF4" stroke-width="10" stroke-linecap="round">
+                        <path d="M0 46h120"/><path d="M150 0v200"/><path d="M0 78h300"/><path d="M0 150h150"/><path d="M240 0v200"/>
+                      </g>
+                      <path d="M60 168c50 0 58-48 90-56s55 6 76-16 6-30 20-44" fill="none" stroke="#231A11" stroke-width="8" stroke-linecap="round" opacity=".12"/>
+                      <path d="M60 168c50 0 58-48 90-56s55 6 76-16 6-30 20-44" fill="none" stroke="#E07A3E" stroke-width="4.5" stroke-linecap="round"/>
+                      <path class="route-flow" d="M60 168c50 0 58-48 90-56s55 6 76-16 6-30 20-44" fill="none" stroke="#FFF8F4" stroke-width="2.2" stroke-linecap="round"/>
+                      <g transform="translate(246,24)">
+                        <path d="M0 0c-6.5 0-11.5 5-11.5 11.3 0 8 11.5 17.7 11.5 17.7s11.5-9.7 11.5-17.7C11.5 5 6.5 0 0 0z" fill="#231A11"/>
+                        <circle cx="0" cy="11" r="4" fill="#FFF8F4"/>
+                      </g>
+                      <circle r="7" fill="#E07A3E" stroke="#FFF8F4" stroke-width="2.5">
+                        <animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="linear" path="M60 168c50 0 58-48 90-56s55 6 76-16 6-30 20-44"/>
+                      </circle>
+                    </svg>
+                    <span class="absolute left-1/2 top-2.5 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-[#231A11] px-2.5 py-1 text-[9px] font-bold text-[#FFF8F4] shadow">
+                      <span class="relative flex h-1.5 w-1.5">
+                        <span class="absolute h-full w-full animate-ping rounded-full bg-[#F08A3E] opacity-75"></span>
+                        <span class="relative h-1.5 w-1.5 rounded-full bg-[#F08A3E]"></span>
+                      </span>
+                      llega ~3:24 PM
+                    </span>
+                  </div>
+
+                  <!-- Tarjeta del servicio -->
+                  <div class="absolute inset-x-4 top-[262px] rounded-2xl border border-[#231A11]/5 bg-white p-3.5 shadow-lg">
+                    <p class="text-[12px] font-extrabold text-[#231A11]">Tu técnico va en camino</p>
+                    <p class="mt-0.5 text-[10px] text-[#231A11]/60">Fuga en lavaplatos · Plomería</p>
+                    <div class="mt-2.5 flex items-center gap-2.5">
+                      <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[#FFEFC7] text-[11px] font-extrabold text-[#231A11]">CM</span>
+                      <div class="min-w-0 flex-1">
+                        <p class="flex items-center gap-1 text-[11px] font-bold text-[#231A11]">Carlos M. <span class="material-symbols-rounded ms-fill" style="font-size:14px;color:#C9662C">verified</span></p>
+                        <p class="text-[9px] text-[#231A11]/60">Plomero verificado · 4.9 ★ (120 servicios)</p>
+                      </div>
+                      <span class="rounded-lg bg-[#FFF1E7] px-2 py-1 text-[10px] font-extrabold text-[#231A11]">$25.00</span>
+                    </div>
+                    <div class="mt-3 grid grid-cols-2 gap-2">
+                      <span class="flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] py-2 text-[10px] font-bold text-white"><span class="material-symbols-rounded" style="font-size:14px">chat</span>Chat</span>
+                      <span class="flex items-center justify-center gap-1.5 rounded-lg border border-[#231A11]/15 py-2 text-[10px] font-bold text-[#231A11]"><span class="material-symbols-rounded" style="font-size:14px">ios_share</span>Compartir</span>
+                    </div>
+                  </div>
+
+                  <!-- Garantías -->
+                  <div class="absolute inset-x-4 top-[424px] space-y-1.5 rounded-2xl bg-[#FFF1E7]/70 p-3">
+                    <p class="flex items-center gap-1.5 text-[9px] font-bold text-[#231A11]/80"><span class="material-symbols-rounded ms-fill" style="font-size:13px;color:#C9662C">verified</span>Técnico verificado · documentos revisados</p>
+                    <p class="flex items-center gap-1.5 text-[9px] font-bold text-[#231A11]/80"><span class="material-symbols-rounded ms-fill" style="font-size:13px;color:#C9662C">request_quote</span>Precio acordado antes de la visita</p>
+                    <p class="flex items-center gap-1.5 text-[9px] font-bold text-[#231A11]/80"><span class="material-symbols-rounded ms-fill" style="font-size:13px;color:#C9662C">near_me</span>Chat y seguimiento en tiempo real</p>
+                  </div>
+
+                  <!-- Indicador home -->
+                  <div class="absolute inset-x-0 bottom-0 flex justify-center pb-2" aria-hidden="true"><div class="h-1 w-24 rounded-full bg-[#231A11]/20"></div></div>
+                </div>
+              </div>
+
+              <!-- Tarjetas flotantes -->
+              <div class="absolute -left-10 top-24 hidden animate-float items-center gap-2.5 rounded-2xl border p-3 pr-4 backdrop-blur md:flex" style="border-color:var(--c-outline-var);background:color-mix(in srgb, var(--c-surface) 95%, transparent);box-shadow:var(--shadow-float)">
+                <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl" style="background:var(--c-action-soft);color:var(--c-on-action-soft)"><span class="material-symbols-rounded">request_quote</span></span>
+                <div><p class="text-xs font-extrabold">Precio cerrado: $25.00</p><p class="text-[11px]" style="color:var(--c-on-surface-var)">Acordado antes de la visita</p></div>
+              </div>
+              <div class="absolute -right-8 bottom-6 hidden animate-float-slow items-center gap-2.5 rounded-2xl border p-3 pr-4 backdrop-blur md:flex" style="border-color:var(--c-outline-var);background:color-mix(in srgb, var(--c-surface) 95%, transparent);box-shadow:var(--shadow-float)">
+                <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl" style="background:var(--c-sage-soft);color:var(--c-on-sage-soft)"><span class="material-symbols-rounded ms-fill">verified_user</span></span>
+                <div><p class="text-xs font-extrabold">Técnico verificado</p><p class="text-[11px]" style="color:var(--c-on-surface-var)">Documentos y oficio revisados</p></div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- Cifras clave -->
+        <div class="mt-14 lg:mt-16 grid grid-cols-2 gap-6 border-t pt-8 sm:grid-cols-4" style="border-color:var(--c-outline-var)">
+          <div class="reveal"><p class="text-2xl sm:text-3xl font-extrabold">100%</p><p class="mt-1 text-xs font-semibold" style="color:var(--c-on-surface-var)">Técnicos verificados</p></div>
+          <div class="reveal" style="--rd:80ms"><p class="text-2xl sm:text-3xl font-extrabold"><span id="stat-cat-count">6</span></p><p class="mt-1 text-xs font-semibold" style="color:var(--c-on-surface-var)">Oficios para tu hogar</p></div>
+          <div class="reveal" style="--rd:160ms"><p class="text-2xl sm:text-3xl font-extrabold">En vivo</p><p class="mt-1 text-xs font-semibold" style="color:var(--c-on-surface-var)">Chat y seguimiento del servicio</p></div>
+          <div class="reveal" style="--rd:240ms"><p class="text-2xl sm:text-3xl font-extrabold">$0</p><p class="mt-1 text-xs font-semibold" style="color:var(--c-on-surface-var)">Costo de publicar tu solicitud</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMA Y SOLUCIÓN ============ -->
+    <section id="problema" class="organic-pattern border-y" style="border-color:var(--c-outline-var)">
+      <div class="max-w-content mx-auto px-5 py-14 lg:py-20">
+        <div class="mx-auto max-w-3xl text-center reveal">
+          <p class="eyebrow">01 · El problema</p>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">Contratar a un técnico no debería ser un salto al vacío</h2>
+          <p class="mt-4 text-sm sm:text-base leading-7" style="color:var(--c-on-surface-var)">En El Salvador la misma reparación puede costar $10 o $35 el mismo día, los trabajos rara vez traen garantía y las familias dejan entrar a desconocidos sin ninguna referencia verificada.</p>
+        </div>
+
+        <figure class="card relative mx-auto mt-10 max-w-3xl p-6 pt-8 reveal sm:p-8" style="--rd:80ms">
+          <span class="absolute -top-5 left-6 flex h-10 w-10 items-center justify-center rounded-full text-xl font-black" style="background:var(--c-action);color:var(--c-on-action)" aria-hidden="true">“</span>
+          <blockquote class="text-base font-medium italic leading-relaxed sm:text-lg">Necesito un técnico confiable hoy mismo, pero no sé a quién dejar entrar a mi casa ni cuánto me van a terminar cobrando.</blockquote>
+          <figcaption class="mt-4 flex items-center gap-3">
+            <span class="avatar-img grid place-items-center font-extrabold" style="width:44px;height:44px;background:var(--c-amber-soft);color:var(--c-on-amber-soft);font-size:15px">AM</span>
+            <div><p class="text-sm font-extrabold">Ana Martínez</p><p class="text-xs" style="color:var(--c-on-surface-var)">Cliente · Colonia Escalón, San Salvador</p></div>
+          </figcaption>
+        </figure>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-2 lg:gap-6">
+          <div class="card p-6 sm:p-8 reveal">
+            <h3 class="flex items-center gap-2.5 text-lg font-extrabold">
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl" style="background:var(--c-error-soft);color:var(--c-on-error-soft)"><span class="material-symbols-rounded" style="font-size:17px">close</span></span>
+              Hoy, sin Homely
+            </h3>
+            <ul class="mt-5 space-y-4 text-sm leading-6" style="color:var(--c-on-surface-var)">
+              <li class="flex gap-3"><span class="material-symbols-rounded flex-none mt-0.5" style="font-size:17px;color:var(--c-error)">cancel</span><span><strong class="font-bold">Precio “a como dé la plaza”:</strong> el mismo trabajo cuesta $10 o $35 el mismo día, y lo descubres cuando ya está hecho.</span></li>
+              <li class="flex gap-3"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:var(--c-error)">cancel</span><span><strong class="font-bold">Dejas entrar a un desconocido</strong> a tu casa, sin papeles ni referencias verificadas.</span></li>
+              <li class="flex gap-3"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:var(--c-error)">cancel</span><span><strong class="font-bold">Si el trabajo falla, no hay a quién reclamar:</strong> sin garantía, sin factura… y el técnico “ya no contesta”.</span></li>
+              <li class="flex gap-3"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:var(--c-error)">cancel</span><span><strong class="font-bold">Y del otro lado,</strong> técnicos con años de oficio viven de la suerte del boca a boca, sin ingresos estables.</span></li>
+            </ul>
+          </div>
+          <div class="card p-6 sm:p-8 reveal" style="--rd:120ms;border-color:var(--c-action)">
+            <h3 class="flex items-center gap-2.5 text-lg font-extrabold">
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl" style="background:var(--c-sage-soft);color:var(--c-on-sage-soft)"><span class="material-symbols-rounded" style="font-size:17px">check</span></span>
+              Con Homely
+            </h3>
+            <ul class="mt-5 space-y-4 text-sm leading-6" style="color:var(--c-on-surface-var)">
+              <li class="flex gap-3"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:var(--c-sage)">check_circle</span><span><strong class="font-bold">Cotización transparente:</strong> precio base claro por oficio y total confirmado antes de publicar.</span></li>
+              <li class="flex gap-3"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:var(--c-sage)">check_circle</span><span><strong class="font-bold">Técnicos verificados:</strong> documentos, especialidades y reseñas reales en su perfil.</span></li>
+              <li class="flex gap-3"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:var(--c-sage)">check_circle</span><span><strong class="font-bold">Chat y seguimiento en tiempo real:</strong> sabes cuándo va en camino tu técnico y su hora estimada de llegada.</span></li>
+              <li class="flex gap-3"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:var(--c-sage)">check_circle</span><span><strong class="font-bold">Pago contra entrega o tarjeta</strong> y reseña al finalizar para ayudar a otras familias.</span></li>
+            </ul>
+            <a href="#hero-search" class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold link-brand">Quiero esto para mi casa <span class="material-symbols-rounded" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCTO · demo por tabs ============ -->
+    <section id="producto" class="max-w-content mx-auto px-5 py-14 lg:py-20">
+      <div class="mx-auto max-w-3xl text-center reveal">
+        <p class="eyebrow">02 · El producto</p>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">Así se ve contratar con tranquilidad</h2>
+        <p class="mt-4 text-sm sm:text-base leading-7" style="color:var(--c-on-surface-var)">Una experiencia simple: publicas tu solicitud, tu técnico la acepta y lo sigues en vivo. Explora las pantallas de la app.</p>
+      </div>
+
+      <div id="product-demo" class="mt-10 reveal">
+        <div class="flex flex-wrap justify-center gap-2.5" role="tablist" aria-label="Pantallas de la app">
+          <button type="button" class="tab-btn active" data-tab="solicitar" role="tab" aria-selected="true">1 · Publicas tu solicitud</button>
+          <button type="button" class="tab-btn" data-tab="aceptar" role="tab" aria-selected="false">2 · Tu técnico acepta</button>
+          <button type="button" class="tab-btn" data-tab="seguir" role="tab" aria-selected="false">3 · Lo sigues en vivo</button>
+        </div>
+
+        <div class="relative mx-auto mt-8 w-[290px] max-w-full">
+          <div class="absolute -inset-10 -z-10 rounded-full blur-3xl opacity-50" style="background:var(--c-action-soft)"></div>
+          <div class="rounded-[2.6rem] bg-[#1A130C] p-[10px] shadow-[0_40px_80px_-30px_rgba(35,26,17,.45)]">
+            <div class="relative aspect-[9/19] overflow-hidden rounded-[2.1rem] bg-[#FFF8F4]">
+              <div class="absolute left-1/2 top-2.5 z-20 h-[17px] w-[86px] -translate-x-1/2 rounded-full bg-[#1A130C]"></div>
+              <div class="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 pt-3 text-[10px] font-bold text-[#231A11]/70">
+                <span>2:03 PM</span>
+                <span class="flex items-center gap-1" aria-hidden="true">
+                  <span class="inline-block h-1.5 w-3 rounded-sm bg-[#231A11]/50"></span>
+                  <span class="inline-block h-2 w-2 rounded-full bg-[#231A11]/50"></span>
+                  <span class="inline-block h-2.5 w-5 rounded-[3px] border border-[#231A11]/50 p-[1.5px]"><span class="block h-full w-3/4 rounded-[1px] bg-[#231A11]/50"></span></span>
+                </span>
+              </div>
+              <div class="absolute inset-x-0 top-8 z-10 flex items-center justify-between px-5 pb-2">
+                <img src="assets/logo.png" alt="Homely" class="h-5 w-auto">
+                <span class="rounded-full bg-[#E07A3E]/12 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wider text-[#C9662C]">Nuevo pedido</span>
+              </div>
+
+              <!-- Pantalla 1: solicitud -->
+              <div data-tab-panel="solicitar" class="tab-panel active absolute inset-x-0 bottom-0 top-[84px] overflow-y-auto no-scrollbar px-4 pb-8" role="tabpanel">
+                <p class="text-[13px] font-extrabold text-[#231A11]">¿Qué necesitas hoy?</p>
+                <div class="mt-2.5 grid grid-cols-3 gap-2">
+                  <span class="flex flex-col items-center gap-1 rounded-xl border-2 border-[#E07A3E] bg-[#E07A3E]/10 px-1 py-2.5 text-[9px] font-bold text-[#231A11]"><span class="material-symbols-rounded ms-fill" style="font-size:20px;color:#C9662C">water_drop</span>Plomería</span>
+                  <span class="flex flex-col items-center gap-1 rounded-xl border border-[#231A11]/10 bg-white px-1 py-2.5 text-[9px] font-bold text-[#231A11]"><span class="material-symbols-rounded" style="font-size:20px;color:rgba(35,26,17,.4)">bolt</span>Electricidad</span>
+                  <span class="flex flex-col items-center gap-1 rounded-xl border border-[#231A11]/10 bg-white px-1 py-2.5 text-[9px] font-bold text-[#231A11]"><span class="material-symbols-rounded" style="font-size:20px;color:rgba(35,26,17,.4)">cleaning_services</span>Limpieza</span>
+                </div>
+                <p class="mt-3 text-[10px] font-bold uppercase tracking-wide text-[#231A11]/50">Cuéntanos el problema</p>
+                <div class="mt-1.5 rounded-xl border border-[#231A11]/10 bg-white p-3 text-[11px] leading-relaxed text-[#231A11]/80">Gotea la llave del lavaplatos desde ayer y ya no cierra bien…</div>
+                <div class="mt-2 flex items-center gap-2 rounded-xl bg-[#FFF1E7] px-3 py-2">
+                  <span class="material-symbols-rounded" style="font-size:16px;color:#231A11">photo_camera</span>
+                  <span class="text-[10px] font-bold text-[#231A11]">foto_lavaplatos.jpg</span>
+                  <span class="ml-auto inline-flex items-center gap-1 text-[9px] font-bold text-[#4F7942]"><span class="material-symbols-rounded ms-fill" style="font-size:12px">check_circle</span>adjuntada</span>
+                </div>
+                <div class="mt-2 flex items-center gap-2 rounded-xl border border-[#231A11]/10 bg-white px-3 py-2.5">
+                  <span class="material-symbols-rounded" style="font-size:16px;color:#C9662C">location_on</span>
+                  <span class="text-[10px] font-bold text-[#231A11]">Colonia Escalón, San Salvador</span>
+                </div>
+                <div class="mt-3 rounded-xl bg-[#FFEFC7] p-3">
+                  <p class="flex items-center gap-1.5 text-[10px] font-bold text-[#231A11]"><span class="material-symbols-rounded" style="font-size:14px">bolt</span>Cotización base: desde $25.00</p>
+                  <p class="mt-1 text-[9px] leading-relaxed text-[#231A11]/70">Publicas gratis y los técnicos verificados de tu zona responden en minutos.</p>
+                </div>
+                <button type="button" class="mt-3.5 w-full rounded-xl bg-[#E07A3E] py-3 text-[12px] font-extrabold text-white shadow-lg shadow-[#E07A3E]/30">Publicar mi solicitud</button>
+              </div>
+
+              <!-- Pantalla 2: técnico acepta -->
+              <div data-tab-panel="aceptar" class="tab-panel absolute inset-x-0 bottom-0 top-[84px] overflow-y-auto no-scrollbar px-4 pb-8" role="tabpanel">
+                <div class="rounded-2xl border border-[#231A11]/10 bg-white p-4 shadow-sm">
+                  <p class="flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-wider text-[#C9662C]"><span class="material-symbols-rounded" style="font-size:13px">handshake</span>Solicitud aceptada</p>
+                  <p class="mt-1 text-[13px] font-extrabold leading-snug text-[#231A11]">Fuga en lavaplatos · Plomería</p>
+                  <div class="mt-2.5 flex items-center gap-2.5">
+                    <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#FFEFC7] text-[12px] font-extrabold text-[#231A11]">CM</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="flex items-center gap-1 text-[11px] font-bold text-[#231A11]">Carlos M. <span class="material-symbols-rounded ms-fill" style="font-size:14px;color:#C9662C">verified</span></p>
+                      <p class="text-[9px] text-[#231A11]/60">Plomero verificado · 4.9 ★ (120 servicios)</p>
+                    </div>
+                    <span class="rounded-lg bg-[#FFF1E7] px-2 py-1 text-[11px] font-extrabold text-[#231A11]">$25.00</span>
+                  </div>
+                  <p class="mt-2 flex items-center gap-1 text-[9px] font-semibold text-[#231A11]/60"><span class="material-symbols-rounded" style="font-size:12px">schedule</span>Llega en ~30 min · dentro de tu zona</p>
+                  <button type="button" class="mt-3 w-full rounded-xl bg-[#E07A3E] py-2.5 text-[11px] font-extrabold text-white shadow-lg shadow-[#E07A3E]/30">Ver mi solicitud</button>
+                </div>
+                <div class="mt-2.5 space-y-1.5 rounded-2xl bg-[#FFF1E7]/70 p-3">
+                  <p class="flex items-center gap-1.5 text-[9px] font-bold text-[#231A11]/80"><span class="material-symbols-rounded ms-fill" style="font-size:13px;color:#C9662C">chat</span>Se abre el chat directo con el técnico</p>
+                  <p class="flex items-center gap-1.5 text-[9px] font-bold text-[#231A11]/80"><span class="material-symbols-rounded ms-fill" style="font-size:13px;color:#C9662C">payments</span>Pagas contra entrega o con tarjeta</p>
+                  <p class="flex items-center gap-1.5 text-[9px] font-bold text-[#231A11]/80"><span class="material-symbols-rounded ms-fill" style="font-size:13px;color:#C9662C">rate_review</span>Al finalizar, dejas tu reseña</p>
+                </div>
+              </div>
+
+              <!-- Pantalla 3: seguimiento -->
+              <div data-tab-panel="seguir" class="tab-panel absolute inset-x-0 bottom-0 top-[84px] overflow-y-auto no-scrollbar px-4 pb-8" role="tabpanel">
+                <div class="rounded-2xl border border-[#231A11]/10 bg-white p-4">
+                  <p class="text-[9px] font-extrabold uppercase tracking-wider text-[#C9662C]">Servicio HM-1042</p>
+                  <div class="mt-3 space-y-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#4F7942] text-white"><span class="material-symbols-rounded" style="font-size:12px">check</span></span>
+                      <div><p class="text-[11px] font-bold text-[#231A11]">Solicitada</p><p class="text-[9px] text-[#231A11]/50">2:03 PM</p></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#4F7942] text-white"><span class="material-symbols-rounded" style="font-size:12px">check</span></span>
+                      <div><p class="text-[11px] font-bold text-[#231A11]">Aceptada · $25.00</p><p class="text-[9px] text-[#231A11]/50">2:21 PM</p></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="relative flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#E07A3E]">
+                        <span class="absolute h-full w-full animate-ping rounded-full bg-[#E07A3E] opacity-50"></span>
+                        <span class="h-2 w-2 rounded-full bg-white"></span>
+                      </span>
+                      <div><p class="text-[11px] font-bold text-[#231A11]">Técnico en camino</p><p class="text-[9px] text-[#231A11]/50">Llega ~3:24 PM</p></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="h-5 w-5 flex-none rounded-full border-2 border-[#231A11]/20"></span>
+                      <div><p class="text-[11px] font-bold text-[#231A11]/50">Trabajo finalizado</p><p class="text-[9px] text-[#231A11]/40">Pago y reseña al terminar</p></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 rounded-2xl border border-[#231A11]/10 bg-white p-3">
+                  <p class="text-[9px] font-extrabold uppercase tracking-wider text-[#C9662C]">Chat en la app</p>
+                  <div class="mt-2 space-y-1.5">
+                    <div class="flex"><div class="rounded-xl rounded-bl-sm bg-[#FDEBDC] px-2.5 py-1.5 text-[10px] text-[#231A11]">Carlos: Ya salí, llego en unos 12 minutos.</div></div>
+                    <div class="flex justify-end"><div class="rounded-xl rounded-br-sm bg-[#E07A3E] px-2.5 py-1.5 text-[10px] text-white">Ana: Perfecto, te espero.</div></div>
+                  </div>
+                </div>
+                <p class="mt-2.5 text-center text-[9px] text-[#231A11]/60">Comparte el seguimiento con tu familia</p>
+              </div>
+
+              <div class="absolute inset-x-0 bottom-0 flex justify-center pb-2"><div class="h-1 w-24 rounded-full bg-[#231A11]/20"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
+          <div class="flex items-center gap-3 reveal"><span class="flex h-10 w-10 flex-none items-center justify-center rounded-xl" style="background:var(--c-action-soft);color:var(--c-on-action-soft)"><span class="material-symbols-rounded">chat</span></span><p class="text-xs font-bold leading-snug">Chat integrado en tiempo real</p></div>
+          <div class="flex items-center gap-3 reveal" style="--rd:80ms"><span class="flex h-10 w-10 flex-none items-center justify-center rounded-xl" style="background:var(--c-action-soft);color:var(--c-on-action-soft)"><span class="material-symbols-rounded">near_me</span></span><p class="text-xs font-bold leading-snug">Estados y ETA del servicio</p></div>
+          <div class="flex items-center gap-3 reveal" style="--rd:160ms"><span class="flex h-10 w-10 flex-none items-center justify-center rounded-xl" style="background:var(--c-action-soft);color:var(--c-on-action-soft)"><span class="material-symbols-rounded ms-fill">verified_user</span></span><p class="text-xs font-bold leading-snug">Perfiles con reseñas reales</p></div>
+        </div>
+        <p class="mt-6 text-center text-xs" style="color:var(--c-on-surface-var)">Estas pantallas son parte del prototipo real: publicar solicitud, aceptación del técnico y seguimiento en vivo.</p>
       </div>
     </section>
 
     <!-- ============ CATEGORÍAS (BD) ============ -->
-    <section id="categorias" class="max-w-content mx-auto px-5 py-14 lg:py-20">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-        <div>
+    <section id="categorias" class="border-y" style="border-color:var(--c-outline-var); background:var(--c-surface-low)">
+      <div class="max-w-content mx-auto px-5 py-14 lg:py-20">
+        <div class="mb-8 reveal">
+          <p class="eyebrow">03 · Oficios</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">¿Qué necesita tu hogar?</h2>
           <p class="text-sm sm:text-base" style="color:var(--c-on-surface-var)">Precios base de referencia; el total se confirma antes de publicar tu solicitud.</p>
         </div>
-      </div>
-      <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5" aria-live="polite">
-        <!-- skeletons -->
-        <div class="skeleton h-36"></div><div class="skeleton h-36"></div><div class="skeleton h-36"></div>
-        <div class="skeleton h-36 hidden md:block"></div><div class="skeleton h-36 hidden md:block"></div><div class="skeleton h-36 hidden md:block"></div>
+        <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5" aria-live="polite">
+          <!-- skeletons -->
+          <div class="skeleton h-36"></div><div class="skeleton h-36"></div><div class="skeleton h-36"></div>
+          <div class="skeleton h-36 hidden md:block"></div><div class="skeleton h-36 hidden md:block"></div><div class="skeleton h-36 hidden md:block"></div>
+        </div>
       </div>
     </section>
 
     <!-- ============ CÓMO FUNCIONA ============ -->
-    <section id="como-funciona" class="organic-pattern border-y" style="border-color:var(--c-outline-var)">
-      <div class="max-w-content mx-auto px-5 py-14 lg:py-20">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-center mb-3">Así de simple</h2>
-        <p class="text-center text-sm sm:text-base mb-10 max-w-xl mx-auto" style="color:var(--c-on-surface-var)">Cuatro pasos entre tu problema y una casa funcionando.</p>
-        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <li class="card p-6 card-hover">
-            <span class="w-12 h-12 rounded-2xl grid place-items-center mb-4" style="background:var(--c-action-soft);color:var(--c-on-action-soft)"><span class="material-symbols-rounded">edit_note</span></span>
-            <h3 class="font-bold mb-1">1. Cuenta tu problema</h3>
-            <p class="text-sm leading-6" style="color:var(--c-on-surface-var)">Elige el oficio, describe la situación y agrega fotos si lo necesitas.</p>
+    <section id="como-funciona" class="max-w-content mx-auto px-5 py-14 lg:py-20">
+      <div class="mx-auto max-w-3xl text-center reveal">
+        <p class="eyebrow">04 · Cómo funciona</p>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-3">Así de simple</h2>
+        <p class="text-sm sm:text-base" style="color:var(--c-on-surface-var)">Cuatro pasos entre tu problema y una casa funcionando.</p>
+      </div>
+      <div class="relative mt-12">
+        <div class="absolute left-[12%] right-[12%] top-9 hidden border-t-2 border-dashed lg:block" style="border-color:var(--c-outline-var)" aria-hidden="true"></div>
+        <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <li class="card relative p-6 text-center card-hover reveal">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl" style="background:var(--c-amber-soft);color:var(--c-on-amber-soft)"><span class="material-symbols-rounded ms-xl">edit_note</span></div>
+            <span class="absolute right-5 top-4 text-3xl font-black opacity-10" aria-hidden="true">01</span>
+            <h3 class="mt-4 font-extrabold">Cuenta tu problema</h3>
+            <p class="mt-1.5 text-sm leading-6" style="color:var(--c-on-surface-var)">Elige el oficio, describe la situación y agrega fotos si lo necesitas.</p>
           </li>
-          <li class="card p-6 card-hover">
-            <span class="w-12 h-12 rounded-2xl grid place-items-center mb-4" style="background:var(--c-action-soft);color:var(--c-on-action-soft)"><span class="material-symbols-rounded">person_search</span></span>
-            <h3 class="font-bold mb-1">2. Técnicos cercanos</h3>
-            <p class="text-sm leading-6" style="color:var(--c-on-surface-var)">Profesionales verificados de tu zona reciben tu solicitud al instante.</p>
+          <li class="card relative p-6 text-center card-hover reveal" style="--rd:100ms">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl" style="background:var(--c-amber-soft);color:var(--c-on-amber-soft)"><span class="material-symbols-rounded ms-xl">person_search</span></div>
+            <span class="absolute right-5 top-4 text-3xl font-black opacity-10" aria-hidden="true">02</span>
+            <h3 class="mt-4 font-extrabold">Técnicos cercanos</h3>
+            <p class="mt-1.5 text-sm leading-6" style="color:var(--c-on-surface-var)">Profesionales verificados de tu zona reciben tu solicitud al instante.</p>
           </li>
-          <li class="card p-6 card-hover">
-            <span class="w-12 h-12 rounded-2xl grid place-items-center mb-4" style="background:var(--c-action-soft);color:var(--c-on-action-soft)"><span class="material-symbols-rounded">near_me</span></span>
-            <h3 class="font-bold mb-1">3. Sigue tu servicio</h3>
-            <p class="text-sm leading-6" style="color:var(--c-on-surface-var)">Mira cuándo va en camino el técnico y chatea con él dentro de la app.</p>
+          <li class="card relative p-6 text-center card-hover reveal" style="--rd:200ms">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl" style="background:var(--c-amber-soft);color:var(--c-on-amber-soft)"><span class="material-symbols-rounded ms-xl">near_me</span></div>
+            <span class="absolute right-5 top-4 text-3xl font-black opacity-10" aria-hidden="true">03</span>
+            <h3 class="mt-4 font-extrabold">Sigue tu servicio</h3>
+            <p class="mt-1.5 text-sm leading-6" style="color:var(--c-on-surface-var)">Mira cuándo va en camino el técnico y chatea con él dentro de la app.</p>
           </li>
-          <li class="card p-6 card-hover">
-            <span class="w-12 h-12 rounded-2xl grid place-items-center mb-4" style="background:var(--c-action-soft);color:var(--c-on-action-soft)"><span class="material-symbols-rounded">thumb_up</span></span>
-            <h3 class="font-bold mb-1">4. Califica y listo</h3>
-            <p class="text-sm leading-6" style="color:var(--c-on-surface-var)">Paga al terminar y deja tu reseña para otras familias.</p>
+          <li class="card relative p-6 text-center card-hover reveal" style="--rd:300ms">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl" style="background:var(--c-amber-soft);color:var(--c-on-amber-soft)"><span class="material-symbols-rounded ms-xl">thumb_up</span></div>
+            <span class="absolute right-5 top-4 text-3xl font-black opacity-10" aria-hidden="true">04</span>
+            <h3 class="mt-4 font-extrabold">Califica y listo</h3>
+            <p class="mt-1.5 text-sm leading-6" style="color:var(--c-on-surface-var)">Paga al terminar y deja tu reseña para otras familias.</p>
           </li>
         </ol>
       </div>
@@ -131,57 +423,83 @@
 
     <!-- ============ PARA TÉCNICOS ============ -->
     <section class="max-w-content mx-auto px-5 py-14 lg:py-20">
-      <div class="card overflow-hidden grid lg:grid-cols-2" style="background:var(--c-surface-low)">
-        <div class="p-7 sm:p-10">
-          <span class="badge badge-sage mb-4"><span class="material-symbols-rounded ms-fill" style="font-size:15px">handyman</span> Para técnicos independientes</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">Crece tu clientela con trabajo cercano</h2>
-          <p class="text-sm sm:text-base leading-7 mb-6" style="color:var(--c-on-surface-var)">
+      <div class="reveal relative overflow-hidden rounded-3xl bg-[#231A11] p-7 sm:p-10 lg:p-12 text-[#FFF8F4] grid lg:grid-cols-[1.1fr_.9fr] gap-8 items-center" style="box-shadow:var(--shadow-float)">
+        <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#E07A3E]/15 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[#E07A3E]/10 blur-3xl" aria-hidden="true"></div>
+        <div class="relative">
+          <span class="inline-flex items-center gap-2 rounded-full bg-[#F08A3E]/15 px-4 py-1.5 text-xs font-bold text-[#F8A96B]">
+            <span class="material-symbols-rounded ms-fill" style="font-size:15px">handyman</span> Para técnicos independientes
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-4 mb-4">Crece tu clientela con trabajo cercano</h2>
+          <p class="text-sm sm:text-base leading-7 mb-6 text-[#FFF8F4]/70">
             Recibe solicitudes de tu especialidad, gestiona tus trabajos, conversa con clientes
             y lleva tu billetera en un solo lugar. La verificación es rápida y tu perfil
             destaca con reseñas reales.
           </p>
+          <ul class="space-y-2.5 text-sm mb-7">
+            <li class="flex gap-2.5"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:#F08A3E">check_circle</span>Solicitudes de tu especialidad, en tu zona</li>
+            <li class="flex gap-2.5"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:#F08A3E">check_circle</span>Billetera con saldo disponible, pendiente y retiros (demo)</li>
+            <li class="flex gap-2.5"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:#F08A3E">check_circle</span>Perfil con insignia de verificado y reseñas reales</li>
+            <li class="flex gap-2.5"><span class="material-symbols-rounded ms-fill flex-none mt-0.5" style="font-size:17px;color:#F08A3E">check_circle</span>Verificación rápida: documentos y oficio</li>
+          </ul>
           <div class="flex flex-wrap gap-3">
             <a href="acceso/registro.html?rol=tecnico" class="btn btn-primary">Únete como técnico</a>
-            <a href="acceso/preguntas-frecuentes.html" class="btn btn-secondary">Cómo funciona la verificación</a>
+            <a href="acceso/preguntas-frecuentes.html" class="btn" style="background:transparent;color:#FFF8F4;border:1.5px solid rgba(255,248,244,.5)">Cómo funciona la verificación</a>
           </div>
         </div>
-        <div class="hidden lg:block relative">
-          <img src="assets/hero.png" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" style="object-position: right;">
-          <div class="absolute inset-0" style="background:linear-gradient(90deg, var(--c-surface-low) 0%, transparent 45%);"></div>
+        <div class="relative">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-[#FFF8F4]/60">Billetera Homely</p>
+              <span class="rounded-full border border-dashed border-[#F08A3E]/60 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[#F8A96B]">Demo</span>
+            </div>
+            <p class="mt-3 text-3xl font-extrabold">$850.00</p>
+            <p class="text-xs text-[#FFF8F4]/60">disponible para retirar</p>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <div class="rounded-xl bg-white/5 p-3"><p class="text-[10px] text-[#FFF8F4]/60">Pendiente</p><p class="text-sm font-extrabold">$60.00</p></div>
+              <div class="rounded-xl bg-white/5 p-3"><p class="text-[10px] text-[#FFF8F4]/60">Último ingreso</p><p class="text-sm font-extrabold">$25.00</p></div>
+            </div>
+            <div class="mt-4 flex items-center gap-2 rounded-xl bg-[#F08A3E]/15 p-3 text-[10px] font-bold text-[#F8A96B]">
+              <span class="material-symbols-rounded" style="font-size:14px">account_balance_wallet</span>Solicita retiros desde la app
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ TESTIMONIOS ============ -->
     <section class="border-y" style="border-color:var(--c-outline-var); background:var(--c-surface-low)">
-      <div class="max-w-content mx-auto px-5 py-14 lg:py-18">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-center mb-10">Historias que inspiran confianza</h2>
-        <div class="grid md:grid-cols-3 gap-5">
-          <figure class="card p-6">
+      <div class="max-w-content mx-auto px-5 py-14 lg:py-20">
+        <div class="mx-auto max-w-3xl text-center reveal">
+          <p class="eyebrow">05 · Historias</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Historias que inspiran confianza</h2>
+        </div>
+        <div class="mt-10 grid md:grid-cols-3 gap-5">
+          <figure class="card p-6 sm:p-7 reveal">
             <div class="stars mb-3" aria-label="5 de 5">
               <span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span>
             </div>
-            <blockquote class="text-sm leading-6 mb-4" style="color:var(--c-on-surface-var)">"La fuga quedó arreglada el mismo día. Me encantó ver al técnico en camino desde la app."</blockquote>
+            <blockquote class="text-sm leading-6 mb-4" style="color:var(--c-on-surface-var)">“La fuga quedó arreglada el mismo día. Me encantó ver al técnico en camino desde la app.”</blockquote>
             <figcaption class="flex items-center gap-3">
               <span class="avatar-img grid place-items-center font-extrabold" style="width:38px;height:38px;background:var(--c-action-soft);color:var(--c-on-action-soft);font-size:13px">AM</span>
               <div><p class="text-sm font-bold">Ana M.</p><p class="text-xs" style="color:var(--c-on-surface-var)">Colonia Escalón</p></div>
             </figcaption>
           </figure>
-          <figure class="card p-6">
+          <figure class="card p-6 sm:p-7 reveal" style="--rd:100ms">
             <div class="stars mb-3" aria-label="5 de 5">
               <span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span>
             </div>
-            <blockquote class="text-sm leading-6 mb-4" style="color:var(--c-on-surface-var)">"Como electricista recibo trabajo de mi zona sin pagar comisiones altas. La billetera me ordena todo."</blockquote>
+            <blockquote class="text-sm leading-6 mb-4" style="color:var(--c-on-surface-var)">“Como electricista recibo trabajo de mi zona sin pagar comisiones altas. La billetera me ordena todo.”</blockquote>
             <figcaption class="flex items-center gap-3">
               <span class="avatar-img grid place-items-center font-extrabold" style="width:38px;height:38px;background:var(--c-sage-soft);color:var(--c-on-sage-soft);font-size:13px">CM</span>
               <div><p class="text-sm font-bold">Carlos M.</p><p class="text-xs" style="color:var(--c-on-surface-var)">Técnico verificado</p></div>
             </figcaption>
           </figure>
-          <figure class="card p-6">
-            <div class="stars mb-3" aria-label="5 de 5">
-              <span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star_half</span><span class="material-symbols-rounded ms-fill">star</span>
+          <figure class="card p-6 sm:p-7 reveal" style="--rd:200ms">
+            <div class="stars mb-3" aria-label="4.5 de 5">
+              <span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star</span><span class="material-symbols-rounded ms-fill">star_half</span>
             </div>
-            <blockquote class="text-sm leading-6 mb-4" style="color:var(--c-on-surface-var)">"Pedí limpieza profunda antes de una visita familiar. Cotización clara desde el inicio, sin sorpresas."</blockquote>
+            <blockquote class="text-sm leading-6 mb-4" style="color:var(--c-on-surface-var)">“Pedí limpieza profunda antes de una visita familiar. Cotización clara desde el inicio, sin sorpresas.”</blockquote>
             <figcaption class="flex items-center gap-3">
               <span class="avatar-img grid place-items-center font-extrabold" style="width:38px;height:38px;background:var(--c-petrol-soft);color:var(--c-on-petrol-soft);font-size:13px">LG</span>
               <div><p class="text-sm font-bold">Lucía G.</p><p class="text-xs" style="color:var(--c-on-surface-var)">Santa Tecla</p></div>
@@ -192,14 +510,71 @@
       </div>
     </section>
 
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="max-w-content mx-auto px-5 py-14 lg:py-20">
+      <div class="mx-auto max-w-3xl text-center reveal">
+        <p class="eyebrow">06 · Preguntas frecuentes</p>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">Lo que te estarías preguntando</h2>
+      </div>
+
+      <div class="mx-auto mt-10 max-w-3xl space-y-3.5 reveal">
+        <div class="acc-item card overflow-hidden" data-acc-item>
+          <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" data-acc-trigger aria-expanded="false">
+            <span class="text-sm font-bold sm:text-base">¿Necesito descargar una aplicación?</span>
+            <span class="material-symbols-rounded acc-icon flex-none" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="acc-panel"><div><p class="px-6 pb-5 text-sm leading-6" style="color:var(--c-on-surface-var)">No. Homely funciona desde el navegador de tu celular o computadora: creas tu cuenta, publicas tu solicitud y todo el seguimiento (chat, estados y mapa) ocurre en la web.</p></div></div>
+        </div>
+        <div class="acc-item card overflow-hidden" data-acc-item>
+          <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" data-acc-trigger aria-expanded="false">
+            <span class="text-sm font-bold sm:text-base">¿Cómo verifican a los técnicos?</span>
+            <span class="material-symbols-rounded acc-icon flex-none" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="acc-panel"><div><p class="px-6 pb-5 text-sm leading-6" style="color:var(--c-on-surface-var)">Cada técnico completa una verificación de identidad y documentos, define sus especialidades y pasa revisión antes de quedar aprobado. En su perfil verás la insignia de verificado y las reseñas reales de otros clientes.</p></div></div>
+        </div>
+        <div class="acc-item card overflow-hidden" data-acc-item>
+          <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" data-acc-trigger aria-expanded="false">
+            <span class="text-sm font-bold sm:text-base">¿Cuánto cuesta usar Homely?</span>
+            <span class="material-symbols-rounded acc-icon flex-none" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="acc-panel"><div><p class="px-6 pb-5 text-sm leading-6" style="color:var(--c-on-surface-var)">Publicar tu solicitud es gratis. Cada oficio tiene un precio base de referencia y el total se confirma contigo antes de publicar; luego pagas el servicio acordado, contra entrega o con tarjeta.</p></div></div>
+        </div>
+        <div class="acc-item card overflow-hidden" data-acc-item>
+          <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" data-acc-trigger aria-expanded="false">
+            <span class="text-sm font-bold sm:text-base">¿Cómo pago mi servicio?</span>
+            <span class="material-symbols-rounded acc-icon flex-none" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="acc-panel"><div><p class="px-6 pb-5 text-sm leading-6" style="color:var(--c-on-surface-var)">Puedes pagar en efectivo contra entrega o con tarjeta dentro de la app. El técnico registra el pago y tú dejas tu reseña al finalizar el servicio.</p></div></div>
+        </div>
+        <div class="acc-item card overflow-hidden" data-acc-item>
+          <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" data-acc-trigger aria-expanded="false">
+            <span class="text-sm font-bold sm:text-base">¿Puedo hablar con el técnico antes de la visita?</span>
+            <span class="material-symbols-rounded acc-icon flex-none" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="acc-panel"><div><p class="px-6 pb-5 text-sm leading-6" style="color:var(--c-on-surface-var)">Sí. Cuando tu solicitud es aceptada se abre un chat en tiempo real dentro de Homely, y en la pantalla de seguimiento verás cuándo el técnico va en camino con su tiempo estimado de llegada.</p></div></div>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center reveal">
+        <a href="acceso/preguntas-frecuentes.html" class="link-brand inline-flex items-center gap-1.5 text-sm">Ver todas las preguntas <span class="material-symbols-rounded" style="font-size:16px">arrow_forward</span></a>
+      </p>
+    </section>
+
     <!-- ============ CTA FINAL ============ -->
     <section class="max-w-content mx-auto px-5 py-14 lg:py-20">
-      <div class="card p-8 sm:p-12 text-center relative overflow-hidden" style="background:var(--c-brand)">
-        <div class="hero-blob w-72 h-72 -top-20 -left-20" style="background:rgba(255,255,255,.15)"></div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3" style="color:#fff">¿Listo para una casa en orden?</h2>
-        <p class="mb-8 text-sm sm:text-base" style="color:rgba(255,255,255,.85)">Crea tu cuenta en menos de un minuto y solicita tu primer servicio.</p>
+      <div class="reveal relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-14 sm:py-16" style="background:linear-gradient(135deg,#E07A3E 0%,#D9640B 55%,#B84F07 100%);color:#fff;box-shadow:var(--shadow-float)">
+        <div class="hero-blob w-72 h-72 -top-20 -left-20 !opacity-100" style="background:rgba(255,255,255,.12)"></div>
+        <div class="hero-blob w-80 h-80 -bottom-24 -right-16 !opacity-100" style="background:rgba(255,255,255,.10)"></div>
+        <span class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur"><span class="material-symbols-rounded ms-xl">verified_user</span></span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">¿Listo para una casa en orden?</h2>
+        <p class="mb-7 text-sm sm:text-base max-w-xl mx-auto" style="color:rgba(255,255,255,.85)">Crea tu cuenta en menos de un minuto y solicita tu primer servicio.</p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold mb-8">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 backdrop-blur"><span class="material-symbols-rounded" style="font-size:15px">verified</span>Técnicos verificados</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 backdrop-blur"><span class="material-symbols-rounded" style="font-size:15px">payments</span>Pago contra entrega o tarjeta</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 backdrop-blur"><span class="material-symbols-rounded" style="font-size:15px">support_agent</span>Soporte en español</span>
+        </div>
         <div class="flex flex-wrap justify-center gap-3">
-          <a href="acceso/registro.html" class="btn" style="background:#fff;color:var(--c-brand)">Crear mi cuenta</a>
+          <a href="acceso/registro.html" class="btn" style="background:#fff;color:#B84F07">Crear mi cuenta</a>
           <a href="acceso/iniciar-sesion.html" class="btn" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)">Ya tengo cuenta</a>
         </div>
       </div>
@@ -208,6 +583,20 @@
 
   <footer id="public-footer" class="mt-auto border-t" style="border-color:var(--c-outline-var); background:var(--c-surface-low)"></footer>
 
+  <!-- CTA fija en móvil -->
+  <div id="sticky-cta" class="fixed inset-x-3 bottom-3 z-40 lg:hidden">
+    <div class="flex items-center justify-between gap-3 rounded-2xl border p-2.5 pl-4 backdrop-blur" style="border-color:var(--c-outline-var);background:color-mix(in srgb, var(--c-surface) 95%, transparent);box-shadow:var(--shadow-float)">
+      <div class="leading-tight">
+        <p class="text-sm font-extrabold">Tu técnico verificado</p>
+        <p class="text-[11px] font-semibold" style="color:var(--c-on-surface-var)">Cotización transparente · pago contra entrega</p>
+      </div>
+      <a href="#hero-search" class="btn btn-primary btn-sm flex-none !min-h-11 !px-5">Pedir ahora</a>
+    </div>
+  </div>
+
+  <script src="js/file-guard.js"></script>
+  <script src="js/landing-ui.js"></script>
+  <script src="js/download-zip.js"></script>
   <script type="module" src="js/pages/landing.js"></script>
 </body>
 </html>
