@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuración · Homely</title>
+  <meta name="description" content="Tu perfil profesional en Homely.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          bg: 'var(--c-bg)', surface: 'var(--c-surface)', 'surface-low': 'var(--c-surface-low)',
+          'surface-cont': 'var(--c-surface-cont)', 'surface-high': 'var(--c-surface-high)',
+          ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)',
+          outline: 'var(--c-outline)', 'outline-var': 'var(--c-outline-var)',
+          brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)',
+          sage: 'var(--c-sage)', petrol: 'var(--c-petrol)',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        maxWidth: { content: '1200px' },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="bg-bg text-ink font-sans">
+  <div id="boot-overlay"><div class="loader"></div></div>
+
+  <div class="app-shell" id="app" hidden>
+    <aside class="app-sidebar" id="sidebar-root" aria-label="Barra lateral"></aside>
+    <div class="app-main flex flex-col min-h-dvh">
+      <header class="app-topbar" id="topbar-root"></header>
+
+      <main id="page" class="flex-1 px-5 py-6 lg:px-10 lg:py-9 max-w-2xl w-full mx-auto">
+        <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight mb-6">Perfil profesional</h1>
+
+        <!-- identidad -->
+        <div class="card p-5 sm:p-6 mb-5">
+          <div class="flex items-center gap-5 mb-6">
+            <div class="relative">
+              <div id="avatar-box"></div>
+              <button type="button" id="avatar-btn"
+                class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full grid place-items-center card-shadow"
+                style="background:var(--c-action);color:var(--c-on-action);" aria-label="Cambiar foto">
+                <span class="material-symbols-rounded ms-sm">photo_camera</span>
+              </button>
+              <input type="file" id="avatar-input" accept="image/jpeg,image/png,image/webp" class="hidden">
+            </div>
+            <div>
+              <p class="font-extrabold text-lg" id="p-name">—</p>
+              <div class="flex items-center gap-2 mt-1" id="p-verify"></div>
+            </div>
+          </div>
+
+          <form id="pro-form" class="space-y-4" novalidate>
+            <div class="field">
+              <label for="f-bio">Biografía profesional</label>
+              <textarea id="f-bio" class="input" maxlength="400" placeholder="Cuenta tu experiencia, tus especialidades y tu forma de trabajar…"></textarea>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="field">
+                <label for="f-years">Años de experiencia</label>
+                <input id="f-years" type="number" min="0" max="60" class="input" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="f-zone">Zona de trabajo</label>
+                <input id="f-zone" class="input" maxlength="80" placeholder="Ej. San Salvador y alrededores">
+              </div>
+            </div>
+            <fieldset>
+              <legend class="text-sm font-semibold mb-3">Especialidades <span class="font-normal text-xs" style="color:var(--c-on-surface-var)">(recibirás solicitudes de estas categorías)</span></legend>
+              <div class="grid grid-cols-2 gap-2.5" id="spec-grid"></div>
+            </fieldset>
+            <button type="submit" class="btn btn-primary" id="save-btn">Guardar cambios</button>
+          </form>
+        </div>
+
+        <!-- documentos -->
+        <div class="card p-5 sm:p-6">
+          <h2 class="font-extrabold text-sm mb-1">Mis documentos</h2>
+          <p class="text-xs mb-4" style="color:var(--c-on-surface-var)">Privados: solo tú y el equipo de revisión pueden verlos.</p>
+          <div id="docs-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- sesión -->
+        <div class="card p-5 mt-5 flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-2">
+            <button class="btn btn-ghost btn-sm" data-theme-toggle>
+              <span class="material-symbols-rounded">dark_mode</span> <span data-theme-label>Modo oscuro</span>
+            </button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="logout-2" style="color:var(--c-error)">
+            <span class="material-symbols-rounded">logout</span> Cerrar sesión
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="app-bottombar" id="bottombar-root" hidden aria-label="Navegación inferior"></nav>
+  <script type="module" src="../js/pages/configuracion.js"></script>
+</body>
+</html>

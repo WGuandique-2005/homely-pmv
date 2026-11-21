@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis trabajos · Homely</title>
+  <meta name="description" content="Historial de tus solicitudes en Homely.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          bg: 'var(--c-bg)', surface: 'var(--c-surface)', 'surface-low': 'var(--c-surface-low)',
+          'surface-cont': 'var(--c-surface-cont)', 'surface-high': 'var(--c-surface-high)',
+          ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)',
+          outline: 'var(--c-outline)', 'outline-var': 'var(--c-outline-var)',
+          brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)',
+          sage: 'var(--c-sage)', petrol: 'var(--c-petrol)',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        maxWidth: { content: '1200px' },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="bg-bg text-ink font-sans">
+  <div id="boot-overlay"><div class="loader"></div></div>
+
+  <div class="app-shell" id="app" hidden>
+    <aside class="app-sidebar" id="sidebar-root" aria-label="Barra lateral"></aside>
+    <div class="app-main flex flex-col min-h-dvh">
+      <header class="app-topbar" id="topbar-root"></header>
+
+      <main id="page" class="flex-1 px-5 py-6 lg:px-10 lg:py-9 max-w-3xl w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight">Mis trabajos</h1>
+          <a href="inicio.html" class="btn btn-primary btn-sm">${''/* icon set por JS */}
+            <span class="material-symbols-rounded" aria-hidden="true">add_circle</span> Buscar trabajos
+          </a>
+        </div>
+
+        <div class="flex gap-2 mb-6 p-1 rounded-xl w-fit" style="background:var(--c-surface-cont)" role="tablist" aria-label="Filtrar solicitudes">
+          <button class="tab-btn active" data-tab="activas" role="tab" aria-selected="true">Activas</button>
+          <button class="tab-btn" data-tab="historial" role="tab" aria-selected="false">Historial</button>
+          <button class="tab-btn" data-tab="canceladas" role="tab" aria-selected="false">Canceladas</button>
+        </div>
+
+        <div id="requests-list" class="space-y-3" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="app-bottombar" id="bottombar-root" hidden aria-label="Navegación inferior"></nav>
+  <script type="module" src="../js/pages/mis-trabajos.js"></script>
+</body>
+</html>

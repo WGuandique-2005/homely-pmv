@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de técnico · Homely</title>
+  <meta name="description" content="Tu panel de trabajo en Homely.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          bg: 'var(--c-bg)', surface: 'var(--c-surface)', 'surface-low': 'var(--c-surface-low)',
+          'surface-cont': 'var(--c-surface-cont)', 'surface-high': 'var(--c-surface-high)',
+          ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)',
+          outline: 'var(--c-outline)', 'outline-var': 'var(--c-outline-var)',
+          brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)',
+          sage: 'var(--c-sage)', petrol: 'var(--c-petrol)',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        maxWidth: { content: '1200px' },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="bg-bg text-ink font-sans">
+  <div id="boot-overlay"><div class="loader"></div></div>
+
+  <div class="app-shell" id="app" hidden>
+    <aside class="app-sidebar" id="sidebar-root" aria-label="Barra lateral"></aside>
+    <div class="app-main flex flex-col min-h-dvh">
+      <header class="app-topbar" id="topbar-root"></header>
+
+      <main id="page" class="flex-1 px-5 py-6 lg:px-10 lg:py-9 max-w-content w-full mx-auto">
+        <!-- encabezado + disponibilidad -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+          <div>
+            <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight" id="greeting">Hola</h1>
+            <p class="text-sm mt-1" id="today" style="color:var(--c-on-surface-var)"></p>
+          </div>
+          <div class="card px-4 py-3 flex items-center gap-3">
+            <div>
+              <p class="text-xs font-bold" id="avail-label">Disponible</p>
+              <p class="text-[11px]" style="color:var(--c-on-surface-var)">Recibir solicitudes</p>
+            </div>
+            <button class="switch" id="avail-switch" role="switch" aria-checked="false" aria-label="Cambiar disponibilidad"></button>
+          </div>
+        </div>
+
+        <!-- trabajo activo -->
+        <section aria-labelledby="job-h" class="mb-8" id="job-section" hidden>
+          <h2 id="job-h" class="text-lg font-extrabold mb-4">Trabajo en curso</h2>
+          <a href="#" id="job-link" class="card p-5 card-hover flex flex-wrap items-center gap-4">
+            <span class="w-12 h-12 rounded-xl grid place-items-center flex-none" style="background:var(--c-action-soft);color:var(--c-on-action-soft)">
+              <span class="material-symbols-rounded ms-fill" id="job-icon">construction</span>
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="font-extrabold truncate" id="job-title">—</p>
+              <p class="text-xs" id="job-sub" style="color:var(--c-on-surface-var)">—</p>
+            </div>
+            <div id="job-status"></div>
+          </a>
+        </section>
+
+        <!-- nueva solicitud entrante -->
+        <section aria-labelledby="newsol-h" class="mb-8">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="newsol-h" class="text-lg font-extrabold">Nuevas solicitudes</h2>
+            <span class="badge badge-brand"><span class="material-symbols-rounded ms-sm">bolt</span> Tiempo real</span>
+          </div>
+          <div id="requests-box" class="space-y-4" aria-live="polite">
+            <div class="skeleton h-52"></div>
+          </div>
+        </section>
+
+        <!-- métricas -->
+        <section aria-labelledby="metrics-h" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <h2 id="metrics-h" class="sr-only">Resumen</h2>
+          <div class="card p-4">
+            <span class="material-symbols-rounded mb-2" style="color:var(--c-sage)" aria-hidden="true">payments</span>
+            <p class="text-xl font-extrabold" id="m-earnings">—</p>
+            <p class="text-xs font-semibold" style="color:var(--c-on-surface-var)">Ingresos del mes</p>
+          </div>
+          <div class="card p-4">
+            <span class="material-symbols-rounded mb-2" style="color:var(--c-amber)" aria-hidden="true">star</span>
+            <p class="text-xl font-extrabold" id="m-rating">—</p>
+            <p class="text-xs font-semibold" style="color:var(--c-on-surface-var)">Calificación</p>
+          </div>
+          <div class="card p-4">
+            <span class="material-symbols-rounded mb-2" style="color:var(--c-petrol)" aria-hidden="true">task_alt</span>
+            <p class="text-xl font-extrabold" id="m-jobs">—</p>
+            <p class="text-xs font-semibold" style="color:var(--c-on-surface-var)">Trabajos hechos</p>
+          </div>
+          <div class="card p-4">
+            <span class="material-symbols-rounded mb-2" style="color:var(--c-brand)" aria-hidden="true">account_balance_wallet</span>
+            <p class="text-xl font-extrabold" id="m-balance">—</p>
+            <p class="text-xs font-semibold" style="color:var(--c-on-surface-var)">Saldo disponible</p>
+          </div>
+        </section>
+
+        <!-- atajos -->
+        <section class="grid sm:grid-cols-2 gap-4">
+          <a href="billetera.html" class="card p-5 card-hover flex items-center gap-4">
+            <span class="w-11 h-11 rounded-xl grid place-items-center flex-none" style="background:var(--c-surface-cont)"><span class="material-symbols-rounded">account_balance_wallet</span></span>
+            <div><p class="font-bold text-sm">Ver billetera</p><p class="text-xs" style="color:var(--c-on-surface-var)">Ingresos, retiros y cuenta</p></div>
+          </a>
+          <a href="configuracion.html" class="card p-5 card-hover flex items-center gap-4">
+            <span class="w-11 h-11 rounded-xl grid place-items-center flex-none" style="background:var(--c-surface-cont)"><span class="material-symbols-rounded">tune</span></span>
+            <div><p class="font-bold text-sm">Editar perfil profesional</p><p class="text-xs" style="color:var(--c-on-surface-var)">Especialidades, bio y documentos</p></div>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="app-bottombar" id="bottombar-root" hidden aria-label="Navegación inferior"></nav>
+  <script type="module" src="../js/pages/tecnico-inicio.js"></script>
+</body>
+</html>

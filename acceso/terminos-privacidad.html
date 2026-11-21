@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Términos y privacidad · Homely</title>
+  <meta name="description" content="Términos de servicio y política de privacidad de Homely (versión PMV).">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          bg: 'var(--c-bg)', surface: 'var(--c-surface)', 'surface-low': 'var(--c-surface-low)',
+          'surface-cont': 'var(--c-surface-cont)', 'surface-high': 'var(--c-surface-high)',
+          ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)',
+          outline: 'var(--c-outline)', 'outline-var': 'var(--c-outline-var)',
+          brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)',
+          sage: 'var(--c-sage)', petrol: 'var(--c-petrol)',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        maxWidth: { content: '1200px' },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="min-h-dvh flex flex-col bg-bg text-ink font-sans">
+  <header id="public-header" class="sticky top-0 z-40 border-b backdrop-blur-md" style="border-color:var(--c-outline-var); background:color-mix(in srgb, var(--c-bg) 85%, transparent);"></header>
+
+  <main class="flex-1">
+    <div class="max-w-3xl mx-auto px-5 py-10 lg:py-14">
+      <h1 class="text-3xl font-extrabold tracking-tight mb-6">Términos y privacidad</h1>
+
+      <div class="flex gap-2 mb-8 p-1 rounded-xl w-fit" style="background:var(--c-surface-cont)" role="tablist">
+        <button class="tab-btn active" id="tab-terminos" role="tab" aria-selected="true">Términos de servicio</button>
+        <button class="tab-btn" id="tab-privacidad" role="tab" aria-selected="false">Política de privacidad</button>
+      </div>
+
+      <article id="pane-terminos" class="card p-6 sm:p-8 space-y-5 text-sm leading-7" style="color:var(--c-on-surface-var)">
+        <p><b style="color:var(--c-on-surface)">Versión v1 · PMV de demostración.</b> Al usar Homely aceptas estos términos. Homely es un marketplace que conecta clientes con técnicos independientes; cada técnico es responsable de la calidad y seguridad de su trabajo.</p>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">1. Cuentas y roles</h2>
+          <p>Debes brindar información veraz. Existen cuentas de cliente y de técnico. Los técnicos deben completar la verificación de identidad antes de aceptar trabajos. No puedes usar la plataforma para actividades ilícitas.</p>
+        </section>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">2. Servicios y precios</h2>
+          <p>Los precios base son referenciales. El total confirmado al publicar una solicitud incluye la tarifa de plataforma. Puedes cancelar antes de que el técnico inicie el traslado o el trabajo.</p>
+        </section>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">3. Pagos</h2>
+          <p>En esta versión de demostración no se procesan pagos reales. Los cobros con tarjeta, la activación de técnico y los retiros son simulaciones etiquetadas y no constituyen transacciones financieras.</p>
+        </section>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">4. Conducta</h2>
+          <p>Trato respetuoso siempre. El acoso, la solicitud de datos personales fuera de la plataforma o el cobro fuera del sistema pueden causar suspensión de la cuenta.</p>
+        </section>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">5. Limitaciones del PMV</h2>
+          <p>El mapa, la ubicación en vivo, el análisis de CV y la validación documental son simulaciones de demostración. La verificación oficial de técnicos es manual y no está automatizada en esta versión.</p>
+        </section>
+      </article>
+
+      <article id="pane-privacidad" class="card p-6 sm:p-8 space-y-5 text-sm leading-7 hidden" style="color:var(--c-on-surface-var)">
+        <p><b style="color:var(--c-on-surface)">Versión v1 · PMV de demostración.</b> Cuidamos tus datos como cuidamos una casa: con respeto.</p>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">Qué datos recopilamos</h2>
+          <p>Nombre, correo, teléfono opcional, rol y la información que compartes en solicitudes y chats. Los técnicos además cargan documentos de identidad y experiencia, almacenados de forma privada.</p>
+        </section>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">Cómo protegemos tus documentos</h2>
+          <p>Los documentos del técnico se guardan en almacenamiento privado con acceso exclusivo del propietario. Solo se comparten mediante enlaces firmados temporales. Jamás publicamos tu DUI completo, ni mostramos números de tarjeta: solo los últimos 4 dígitos.</p>
+        </section>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">Con quién compartimos</h2>
+          <p>El cliente y el técnico asignado comparten únicamente la información necesaria del servicio (nombre, calificación y chat). Tu teléfono nunca se muestra en tu perfil público.</p>
+        </section>
+        <section>
+          <h2 class="font-extrabold text-base mb-2" style="color:var(--c-on-surface)">Tus derechos</h2>
+          <p>Puedes solicitar la corrección o eliminación de tus datos escribiéndonos. En esta demo, la eliminación de cuenta puede realizarse desde Supabase Auth.</p>
+        </section>
+      </article>
+
+      <p class="text-xs mt-6" style="color:var(--c-on-surface-var)">Última actualización: versión inicial del PMV.</p>
+    </div>
+  </main>
+
+  <footer id="public-footer" class="mt-auto border-t" style="border-color:var(--c-outline-var); background:var(--c-surface-low)"></footer>
+
+  <script type="module">
+    import { initTheme, bindThemeToggles } from '../js/theme.js';
+    import { renderPublicHeader, renderPublicFooter } from '../js/layout.js';
+    initTheme(); bindThemeToggles();
+    renderPublicHeader({ cta: false });
+    renderPublicFooter();
+    document.getElementById('boot-overlay')?.remove();
+
+    const t1 = document.getElementById('tab-terminos');
+    const t2 = document.getElementById('tab-privacidad');
+    t1.addEventListener('click', () => setTab(true));
+    t2.addEventListener('click', () => setTab(false));
+    function setTab(terminos) {
+      t1.classList.toggle('active', terminos); t1.setAttribute('aria-selected', terminos);
+      t2.classList.toggle('active', !terminos); t2.setAttribute('aria-selected', !terminos);
+      document.getElementById('pane-terminos').classList.toggle('hidden', !terminos);
+      document.getElementById('pane-privacidad').classList.toggle('hidden', terminos);
+      if (!terminos) history.replaceState(null, '', '#privacidad');
+    }
+    if (location.hash === '#privacidad') setTab(false);
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitar servicio · Homely</title>
+  <meta name="description" content="Solicita un técnico verificado para tu hogar en 3 pasos.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          bg: 'var(--c-bg)', surface: 'var(--c-surface)', 'surface-low': 'var(--c-surface-low)',
+          'surface-cont': 'var(--c-surface-cont)', 'surface-high': 'var(--c-surface-high)',
+          ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)',
+          outline: 'var(--c-outline)', 'outline-var': 'var(--c-outline-var)',
+          brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)',
+          sage: 'var(--c-sage)', petrol: 'var(--c-petrol)',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        maxWidth: { content: '1200px' },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="bg-bg text-ink font-sans">
+  <div id="boot-overlay"><div class="loader"></div></div>
+
+  <div class="app-shell" id="app" hidden>
+    <aside class="app-sidebar" id="sidebar-root" aria-label="Barra lateral"></aside>
+    <div class="app-main flex flex-col min-h-dvh">
+      <header class="app-topbar" id="topbar-root"></header>
+
+      <main id="page" class="flex-1 px-5 py-6 lg:px-10 lg:py-9 max-w-2xl w-full mx-auto">
+        <div class="mb-7">
+          <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight mb-2">Solicitar servicio</h1>
+          <!-- pasos -->
+          <div class="flex items-center gap-2 sm:gap-3" aria-label="Progreso: paso 1 de 3">
+            <div class="wstep active" data-step="1"><span class="n">1</span><span class="hidden sm:inline">Descripción</span></div>
+            <span class="tl-line done" style="min-height:0;height:2px;width:24px;flex:none;"></span>
+            <div class="wstep" data-step="2"><span class="n">2</span><span class="hidden sm:inline">Ubicación</span></div>
+            <span class="tl-line" style="min-height:0;height:2px;width:24px;flex:none;"></span>
+            <div class="wstep" data-step="3"><span class="n">3</span><span class="hidden sm:inline">Pago</span></div>
+          </div>
+        </div>
+
+        <form id="wizard-form" novalidate>
+          <!-- ================= PASO 1 ================= -->
+          <section data-pane="1" aria-label="Paso 1: descripción del problema">
+            <div class="card p-5 sm:p-6 space-y-5">
+              <div>
+                <h2 class="font-extrabold mb-1">¿Qué pasa en tu hogar?</h2>
+                <p class="text-xs mb-4" style="color:var(--c-on-surface-var)">Elige el oficio y cuéntanos los detalles. Los técnicos verán esto primero.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="cat-grid" role="radiogroup" aria-label="Categoría del servicio"></div>
+              </div>
+
+              <div class="field">
+                <label for="w-title">Título corto del problema</label>
+                <input id="w-title" class="input" maxlength="80" placeholder="Ej. Fuga de agua en la cocina" required>
+                <p class="error-text">Escribe un título de al menos 5 caracteres.</p>
+              </div>
+
+              <div class="field">
+                <label for="w-desc">Describe los detalles <span class="font-normal" style="color:var(--c-on-surface-var)">(opcional)</span></label>
+                <textarea id="w-desc" class="input" maxlength="600" placeholder="Ej. Gotea la tubería bajo el fregadero desde ayer; ya cerré la llave de paso pero sigue el goteo…"></textarea>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="field">
+                  <label for="w-urgency">Urgencia</label>
+                  <select id="w-urgency" class="input">
+                    <option value="asap">Lo antes posible</option>
+                    <option value="high">Urgente (hoy)</option>
+                    <option value="normal" selected>Normal (próximos días)</option>
+                    <option value="flexible">Flexible</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="w-schedule">Horario preferido</label>
+                  <select id="w-schedule" class="input">
+                    <option value="Lo antes posible">Lo antes posible</option>
+                    <option value="Mañana (8:00 - 12:00)">Mañana (8:00 - 12:00)</option>
+                    <option value="Mañana (13:00 - 17:00)">Mañana (13:00 - 17:00)</option>
+                    <option value="Tarde (13:00 - 17:00)">Tarde (13:00 - 17:00)</option>
+                    <option value="Fin de semana">Fin de semana</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-sm font-semibold mb-2">Fotos del problema <span class="font-normal text-xs" style="color:var(--c-on-surface-var)">(opcional, máx. 3)</span></span>
+                <div class="dropzone" id="photo-drop" tabindex="0" role="button" aria-label="Agregar fotos del problema">
+                  <span class="material-symbols-rounded ms-lg mb-1" style="color:var(--c-brand)" aria-hidden="true">add_photo_alternate</span>
+                  <p class="text-sm font-bold">Toca para agregar fotos</p>
+                  <p class="text-xs mt-1" style="color:var(--c-on-surface-var)">JPG o PNG hasta 5 MB</p>
+                  <input type="file" id="w-photos" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
+                </div>
+                <div id="photo-previews" class="grid grid-cols-3 gap-2 mt-3"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= PASO 2 ================= -->
+          <section data-pane="2" hidden aria-label="Paso 2: ubicación">
+            <div class="card p-5 sm:p-6 space-y-5">
+              <div>
+                <h2 class="font-extrabold mb-1">¿Dónde ocurre?</h2>
+                <p class="text-xs" style="color:var(--c-on-surface-var)">El técnico usará esta dirección para llegar. Nadie más la verá.</p>
+              </div>
+
+              <div class="field">
+                <label for="w-address">Dirección</label>
+                <input id="w-address" class="input" maxlength="160" placeholder="Ej. Colonia Escalón, Paseo General Escalón #1234, San Salvador" required>
+                <p class="error-text">Escribe la dirección del servicio.</p>
+              </div>
+              <div class="field">
+                <label for="w-ref">Punto de referencia <span class="font-normal" style="color:var(--c-on-surface-var)">(opcional)</span></label>
+                <input id="w-ref" class="input" maxlength="160" placeholder="Ej. casa azul con portón negro, 2 cuadras al norte del parque">
+              </div>
+
+              <div class="rounded-xl p-4 flex items-start gap-3" style="background:var(--c-surface-low)">
+                <span class="material-symbols-rounded" style="color:var(--c-petrol)" aria-hidden="true">info</span>
+                <div class="text-xs leading-5" style="color:var(--c-on-surface-var)">
+                  <b>Ubicación de demostración.</b> En este PMV asignamos un punto fijo de San Salvador
+                  (13.7083, −89.2351) para el mapa y la ruta. En la versión final se usará tu ubicación real.
+                  <span class="demo-tag mt-1">Simulado para PMV</span>
+                </div>
+              </div>
+
+              <div id="mini-map" class="demo-map"></div>
+            </div>
+          </section>
+
+          <!-- ================= PASO 3 ================= -->
+          <section data-pane="3" hidden aria-label="Paso 3: resumen y pago">
+            <div class="card p-5 sm:p-6 space-y-5">
+              <div>
+                <h2 class="font-extrabold mb-1">Confirma y elige el pago</h2>
+                <p class="text-xs" style="color:var(--c-on-surface-var)">Revisa el resumen antes de publicar tu solicitud.</p>
+              </div>
+
+              <dl id="summary" class="rounded-xl p-4 space-y-2.5 text-sm" style="background:var(--c-surface-low)"></dl>
+
+              <fieldset>
+                <legend class="text-sm font-semibold mb-3">Método de pago</legend>
+                <div class="space-y-2.5">
+                  <label class="choice">
+                    <input type="radio" name="pay" value="card_demo" checked>
+                    <span class="dot"></span>
+                    <span class="min-w-0 flex-1">
+                      <b class="block text-sm">Tarjeta terminada en 4242</b>
+                      <span class="text-xs" style="color:var(--c-on-surface-var)">Visa · se autoriza ahora y se cobra al completar</span>
+                    </span>
+                    <span class="material-symbols-rounded" style="color:var(--c-action)" aria-hidden="true">credit_card</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="pay" value="cash">
+                    <span class="dot"></span>
+                    <span class="min-w-0 flex-1">
+                      <b class="block text-sm">Efectivo</b>
+                      <span class="text-xs" style="color:var(--c-on-surface-var)">Pagas al técnico al finalizar el trabajo</span>
+                    </span>
+                    <span class="material-symbols-rounded" style="color:var(--c-action)" aria-hidden="true">payments</span>
+                  </label>
+                </div>
+                <p class="text-xs mt-3 flex items-center gap-2" style="color:var(--c-on-surface-var)">
+                  <span class="material-symbols-rounded ms-sm" aria-hidden="true">lock</span>
+                  Pago simulado del PMV: no se procesa dinero real ni guardamos CVV.
+                </p>
+              </fieldset>
+            </div>
+          </section>
+
+          <!-- ================= navegación ================= -->
+          <div class="flex items-center gap-3 mt-6">
+            <button type="button" class="btn btn-tertiary" id="btn-back" hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Atrás
+            </button>
+            <div class="flex-1"></div>
+            <button type="button" class="btn btn-primary" id="btn-next">
+              Continuar <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            </button>
+            <button type="submit" class="btn btn-primary" id="btn-publish" hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">send</span> Publicar solicitud
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <nav class="app-bottombar" id="bottombar-root" hidden aria-label="Navegación inferior"></nav>
+  <script type="module" src="../js/pages/solicitar.js"></script>
+</body>
+</html>

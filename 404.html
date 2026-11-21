@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · Homely</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: { bg: 'var(--c-bg)', surface: 'var(--c-surface)', ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)', brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)' },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="min-h-dvh grid place-items-center bg-bg text-ink font-sans px-5">
+  <main class="text-center max-w-md py-16">
+    <img src="./assets/logo.png" alt="Homely" class="h-10 w-auto mx-auto mb-8">
+    <p class="font-extrabold text-6xl mb-3" style="color:var(--c-brand)">404</p>
+    <h1 class="text-2xl font-extrabold mb-2">Esta página se fue a reparar</h1>
+    <p class="text-sm leading-6 mb-8" style="color:var(--c-on-surface-var)">No encontramos lo que buscabas. Vuelve a un lugar seguro y continúa desde ahí.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="./index.html" class="btn btn-primary">Ir al inicio</a>
+      <a href="./acceso/iniciar-sesion.html" class="btn btn-tertiary" id="cta-session" style="display:none">Ir a mi panel</a>
+    </div>
+  </main>
+  <script type="module">
+    import { guardConfig } from './js/supabase-client.js';
+    import { getSession } from './js/auth.js';
+    if (guardConfig()) {
+      const s = await getSession();
+      if (s?.profile) {
+        const btn = document.getElementById('cta-session');
+        btn.style.display = '';
+        btn.href = s.profile.role === 'tecnico' ? './tecnico/inicio.html' : './cliente/inicio.html';
+      }
+    }
+  </script>
+</body>
+</html>

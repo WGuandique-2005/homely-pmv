@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensajes · Homely</title>
+  <meta name="description" content="Tus conversaciones en Homely.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          bg: 'var(--c-bg)', surface: 'var(--c-surface)', 'surface-low': 'var(--c-surface-low)',
+          'surface-cont': 'var(--c-surface-cont)', 'surface-high': 'var(--c-surface-high)',
+          ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)',
+          outline: 'var(--c-outline)', 'outline-var': 'var(--c-outline-var)',
+          brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)',
+          sage: 'var(--c-sage)', petrol: 'var(--c-petrol)',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        maxWidth: { content: '1200px' },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="bg-bg text-ink font-sans">
+  <div id="boot-overlay"><div class="loader"></div></div>
+
+  <div class="app-shell" id="app" hidden>
+    <aside class="app-sidebar" id="sidebar-root" aria-label="Barra lateral"></aside>
+    <div class="app-main flex flex-col min-h-dvh">
+      <header class="app-topbar" id="topbar-root"></header>
+
+      <main id="page" class="flex-1 lg:px-10 lg:py-9 max-w-content w-full mx-auto">
+        <div class="grid lg:grid-cols-[340px_1fr] gap-5 h-[calc(100dvh-8.5rem)] lg:h-[calc(100dvh-9rem)] px-5 py-5">
+
+          <!-- lista de conversaciones -->
+          <section id="list-pane" class="card flex flex-col overflow-hidden" aria-label="Conversaciones">
+            <div class="p-4 pb-3">
+              <h1 class="text-lg font-extrabold tracking-tight">Mensajes</h1>
+            </div>
+            <div id="conv-list" class="flex-1 overflow-y-auto scroll-soft px-2 pb-2 space-y-1" aria-live="polite"></div>
+          </section>
+
+          <!-- hilo -->
+          <section id="thread-pane" class="card flex-col overflow-hidden hidden lg:flex" aria-label="Conversación">
+            <div id="thread-head" class="p-4 border-b flex items-center gap-3" style="border-color:var(--c-outline-var)"></div>
+            <div id="thread-body" class="flex-1 overflow-y-auto chat-scroll scroll-soft p-4 space-y-2.5"></div>
+            <div id="composer" class="p-3 border-t flex items-end gap-2" style="border-color:var(--c-outline-var)">
+              <button class="btn btn-ghost btn-icon !p-2.5" id="attach-btn" aria-label="Adjuntar imagen" title="Adjuntar imagen">
+                <span class="material-symbols-rounded">image</span>
+              </button>
+              <button class="btn btn-ghost btn-icon !p-2.5" id="geo-btn" aria-label="Compartir ubicación de demostración" title="Ubicación rápida (demo)">
+                <span class="material-symbols-rounded">near_me</span>
+              </button>
+              <input type="file" id="attach-input" accept="image/jpeg,image/png,image/webp" class="hidden">
+              <label class="sr-only" for="msg-input">Escribe un mensaje</label>
+              <textarea id="msg-input" class="input !min-h-11 !py-2.5 resize-none flex-1" rows="1" placeholder="Escribe un mensaje…" maxlength="1000"></textarea>
+              <button class="btn btn-primary btn-icon !p-3" id="send-btn" aria-label="Enviar mensaje">
+                <span class="material-symbols-rounded">send</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- estado vacío desktop -->
+          <section id="empty-thread" class="hidden lg:grid card place-items-center p-8 text-center">
+            <div>
+              <span class="material-symbols-rounded ms-xl mb-3" style="color:var(--c-outline)" aria-hidden="true">forum</span>
+              <h2 class="font-extrabold mb-1">Selecciona una conversación</h2>
+              <p class="text-sm" style="color:var(--c-on-surface-var)">Chatea con tus técnicos sin compartir tu número.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="app-bottombar" id="bottombar-root" hidden aria-label="Navegación inferior"></nav>
+  <script type="module" src="../js/pages/mensajes.js"></script>
+</body>
+</html>

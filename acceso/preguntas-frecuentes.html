@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centro de ayuda · Homely</title>
+  <meta name="description" content="Preguntas frecuentes sobre Homely: clientes, técnicos, pagos y seguridad.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          bg: 'var(--c-bg)', surface: 'var(--c-surface)', 'surface-low': 'var(--c-surface-low)',
+          'surface-cont': 'var(--c-surface-cont)', 'surface-high': 'var(--c-surface-high)',
+          ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)',
+          outline: 'var(--c-outline)', 'outline-var': 'var(--c-outline-var)',
+          brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)',
+          sage: 'var(--c-sage)', petrol: 'var(--c-petrol)',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        maxWidth: { content: '1200px' },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="min-h-dvh flex flex-col bg-bg text-ink font-sans">
+  <header id="public-header" class="sticky top-0 z-40 border-b backdrop-blur-md" style="border-color:var(--c-outline-var); background:color-mix(in srgb, var(--c-bg) 85%, transparent);"></header>
+
+  <main class="flex-1">
+    <div class="max-w-3xl mx-auto px-5 py-10 lg:py-14">
+      <h1 class="text-3xl font-extrabold tracking-tight mb-2">Centro de ayuda</h1>
+      <p class="text-sm mb-7" style="color:var(--c-on-surface-var)">Encuentra respuestas rápidas sobre Homely.</p>
+
+      <div class="relative mb-6">
+        <span class="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2" style="color:var(--c-outline)" aria-hidden="true">search</span>
+        <label class="sr-only" for="faq-search">Buscar en preguntas frecuentes</label>
+        <input id="faq-search" type="search" class="input !pl-12" placeholder="Buscar: pagos, verificación, chat…">
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-7" role="group" aria-label="Filtrar por tema">
+        <button class="tab-btn active" data-filter="all">Todas</button>
+        <button class="tab-btn" data-filter="cliente">Cliente</button>
+        <button class="tab-btn" data-filter="tecnico">Técnico</button>
+        <button class="tab-btn" data-filter="pagos">Pagos</button>
+        <button class="tab-btn" data-filter="seguridad">Seguridad</button>
+      </div>
+
+      <div id="faq-list" class="space-y-3"></div>
+
+      <div class="card p-6 mt-10 flex flex-col sm:flex-row items-center gap-4" style="background:var(--c-surface-low)">
+        <span class="material-symbols-rounded ms-xl" style="color:var(--c-brand)" aria-hidden="true">support_agent</span>
+        <div class="flex-1">
+          <h3 class="font-bold mb-1">¿No encontraste tu respuesta?</h3>
+          <p class="text-sm" style="color:var(--c-on-surface-var)">El soporte por chat y teléfono estará disponible en la siguiente fase del producto.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="public-footer" class="mt-auto border-t" style="border-color:var(--c-outline-var); background:var(--c-surface-low)"></footer>
+
+  <script type="module" src="../js/pages/faq.js"></script>
+</body>
+</html>

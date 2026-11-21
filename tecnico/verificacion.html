@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificación · Homely</title>
+  <meta name="description" content="Verifica tu identidad como técnico de Homely.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          bg: 'var(--c-bg)', surface: 'var(--c-surface)', 'surface-low': 'var(--c-surface-low)',
+          'surface-cont': 'var(--c-surface-cont)', 'surface-high': 'var(--c-surface-high)',
+          ink: 'var(--c-on-surface)', 'ink-var': 'var(--c-on-surface-var)',
+          outline: 'var(--c-outline)', 'outline-var': 'var(--c-outline-var)',
+          brand: 'var(--c-brand)', action: 'var(--c-action)', 'on-action': 'var(--c-on-action)',
+          sage: 'var(--c-sage)', petrol: 'var(--c-petrol)',
+        },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        maxWidth: { content: '1200px' },
+      } },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>(function(){try{var t=localStorage.getItem('homely-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="bg-bg text-ink font-sans">
+  <div id="boot-overlay"><div class="loader"></div></div>
+
+  <div class="app-shell" id="app" hidden>
+    <aside class="app-sidebar" id="sidebar-root" aria-label="Barra lateral"></aside>
+    <div class="app-main flex flex-col min-h-dvh">
+      <header class="app-topbar" id="topbar-root"></header>
+
+      <main id="page" class="flex-1 px-5 py-6 lg:px-10 lg:py-9 max-w-2xl w-full mx-auto">
+        <div class="mb-7">
+          <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight mb-1">Verifica tu identidad</h1>
+          <p class="text-sm" style="color:var(--c-on-surface-var)">4 pasos rápidos para empezar a recibir trabajos. Tus documentos son privados.</p>
+          <div class="flex items-center gap-2 sm:gap-3 mt-5" aria-label="Progreso de verificación">
+            <div class="wstep active" data-step="1"><span class="n">1</span><span class="hidden sm:inline">Documentos</span></div>
+            <span class="tl-line done" style="min-height:0;height:2px;width:20px;flex:none;"></span>
+            <div class="wstep" data-step="2"><span class="n">2</span><span class="hidden sm:inline">DUI</span></div>
+            <span class="tl-line" style="min-height:0;height:2px;width:20px;flex:none;"></span>
+            <div class="wstep" data-step="3"><span class="n">3</span><span class="hidden sm:inline">Cobros</span></div>
+            <span class="tl-line" style="min-height:0;height:2px;width:20px;flex:none;"></span>
+            <div class="wstep" data-step="4"><span class="n">4</span><span class="hidden sm:inline">Estado</span></div>
+          </div>
+        </div>
+
+        <!-- estado rechazado (visible encima de todo) -->
+        <div id="rejected-box" class="card p-5 mb-6 hidden" style="border-color:var(--c-error);">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-rounded ms-fill" style="color:var(--c-error)" aria-hidden="true">error</span>
+            <div class="flex-1">
+              <h2 class="font-extrabold text-sm mb-1">Tu verificación fue rechazada</h2>
+              <p class="text-sm" id="rejected-reason" style="color:var(--c-on-surface-var)"></p>
+              <button class="btn btn-secondary btn-sm mt-3" id="retry-btn">Corregir y reintentar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== PASO 1: CV + antecedentes ====== -->
+        <section data-pane="1">
+          <div class="card p-5 sm:p-6 space-y-5">
+            <p class="text-sm" style="color:var(--c-on-surface-var)">Sube tu hoja de vida y tus antecedentes. Al enviar el CV verás un análisis automático de tu perfil.</p>
+            <div class="dropzone" data-doc="cv" tabindex="0" role="button" aria-label="Subir currículum (PDF, DOC o DOCX)">
+              <span class="material-symbols-rounded ms-lg mb-1" style="color:var(--c-brand)" aria-hidden="true">description</span>
+              <p class="text-sm font-bold">Currículum (CV)</p>
+              <p class="text-xs mt-0.5" style="color:var(--c-on-surface-var)">PDF, DOC o DOCX · máx. 10 MB</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="dropzone" data-doc="police_record" tabindex="0" role="button" aria-label="Subir antecedentes penales (PDF o imagen)">
+                <span class="material-symbols-rounded ms-lg mb-1" style="color:var(--c-brand)" aria-hidden="true">gavel</span>
+                <p class="text-sm font-bold">Antecedentes penales</p>
+                <p class="text-xs mt-0.5" style="color:var(--c-on-surface-var)">PDF, JPG o PNG</p>
+              </div>
+              <div class="dropzone" data-doc="police_solvency" tabindex="0" role="button" aria-label="Subir solvencia PNC (PDF o imagen)">
+                <span class="material-symbols-rounded ms-lg mb-1" style="color:var(--c-brand)" aria-hidden="true">verified_user</span>
+                <p class="text-sm font-bold">Solvencia PNC</p>
+                <p class="text-xs mt-0.5" style="color:var(--c-on-surface-var)">PDF, JPG o PNG</p>
+              </div>
+            </div>
+            <!-- resultado análisis CV -->
+            <div id="cv-result" class="hidden rounded-xl p-4" style="background:var(--c-surface-low);"></div>
+          </div>
+        </section>
+
+        <!-- ====== PASO 2: DUI ====== -->
+        <section data-pane="2" hidden>
+          <div class="card p-5 sm:p-6 space-y-5">
+            <p class="text-sm" style="color:var(--c-on-surface-var)">Necesitamos tu DUI por ambos lados. Se almacena cifrado y privado: nadie fuera del equipo de revisión puede verlo.</p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="dropzone" data-doc="dui_front" tabindex="0" role="button" aria-label="Subir foto del DUI, lado frente">
+                <span class="material-symbols-rounded ms-lg mb-1" style="color:var(--c-brand)" aria-hidden="true">badge</span>
+                <p class="text-sm font-bold">DUI — frente</p>
+                <p class="text-xs mt-0.5" style="color:var(--c-on-surface-var)">JPG o PNG</p>
+              </div>
+              <div class="dropzone" data-doc="dui_back" tabindex="0" role="button" aria-label="Subir foto del DUI, lado reverso">
+                <span class="material-symbols-rounded ms-lg mb-1" style="color:var(--c-brand)" aria-hidden="true">flip</span>
+                <p class="text-sm font-bold">DUI — reverso</p>
+                <p class="text-xs mt-0.5" style="color:var(--c-on-surface-var)">JPG o PNG</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== PASO 3: banco + activación ====== -->
+        <section data-pane="3" hidden>
+          <div class="card p-5 sm:p-6 space-y-5">
+            <div>
+              <h2 class="font-extrabold text-sm mb-1">¿Dónde recibes tus retiros?</h2>
+              <p class="text-xs mb-4" style="color:var(--c-on-surface-var)">Guardamos únicamente el banco y los últimos 4 dígitos de tu cuenta.</p>
+              <div class="field mb-4">
+                <label for="bank-name">Banco</label>
+                <select id="bank-name" class="input" required>
+                  <option value="">Selecciona tu banco</option>
+                  <option>Banco Nacional</option>
+                  <option>Banco Cuscatlán</option>
+                  <option>Banco Agrícola</option>
+                  <option>Banco Promerica</option>
+                  <option>Banco Davivienda</option>
+                  <option>Otro</option>
+                </select>
+                <p class="error-text">Selecciona tu banco.</p>
+              </div>
+              <div class="field">
+                <label for="account-num">Número de cuenta</label>
+                <input id="account-num" class="input" inputmode="numeric" maxlength="20" placeholder="0000000000" required>
+                <p class="hint">Solo se guardan los últimos 4 dígitos (ej. •••• 4242).</p>
+                <p class="error-text">Escribe un número de cuenta válido (mínimo 4 dígitos).</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-4" style="border:1.5px dashed var(--c-action);">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-rounded ms-fill" style="color:var(--c-action)" aria-hidden="true">workspace_premium</span>
+                <div class="flex-1">
+                  <p class="font-extrabold text-sm">Activación de técnico — $15.00</p>
+                  <p class="text-xs leading-5 mt-1" style="color:var(--c-on-surface-var)">
+                    Pago único que prioriza tu perfil en las búsquedas. En este PMV el cargo es simulado:
+                    no pedimos número completo ni CVV.
+                  </p>
+                  <label class="choice mt-3">
+                    <input type="checkbox" id="activation-check">
+                    <span class="dot !rounded-sm" style="border-radius:6px;"></span>
+                    <span class="text-xs font-bold">Pagar activación con tarjeta demo •••• 4242 <span class="demo-tag">Demo</span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== PASO 4: estado ====== -->
+        <section data-pane="4" hidden>
+          <div id="status-box" class="card p-6 sm:p-8 text-center space-y-4"></div>
+        </section>
+
+        <!-- navegación -->
+        <div class="flex items-center gap-3 mt-6">
+          <button type="button" class="btn btn-tertiary" id="btn-back" hidden>${''}</button>
+          <div class="flex-1"></div>
+          <button type="button" class="btn btn-primary" id="btn-next">Continuar <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="app-bottombar" id="bottombar-root" hidden aria-label="Navegación inferior"></nav>
+  <script type="module" src="../js/pages/verificacion.js"></script>
+</body>
+</html>
